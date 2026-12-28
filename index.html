@@ -71,35 +71,57 @@ section{padding:56px 0}.section-head{display:flex;align-items:end;justify-conten
 @keyframes cardFloatC{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media(max-width:760px){.hero{padding:108px 0 24px}.hero-grid{gap:0}.hero h1{font-size:clamp(36px,10vw,52px);line-height:1;margin:12px 0 14px}.hero p{font-size:15px;line-height:1.45}.hero-actions{gap:10px;margin-top:20px}.hero-actions a{padding:12px 14px;font-size:14px}.hero-3d{height:340px;margin:8px auto 0;width:100%;max-width:350px;overflow:visible}.hero-3d:before{width:210px;height:210px}.hero-3d-core{width:128px;height:128px}.hero-3d-core strong{font-size:clamp(18px,5.6vw,22px);padding:8px 9px;letter-spacing:-1.4px;border-radius:10px}.hero-3d-core small{font-size:6px;letter-spacing:1px}.orbit{width:270px;height:270px}.orbit-two{width:320px;height:320px}.float-card{width:74px;height:74px;padding:5px;gap:2px}.float-card span{font-size:16px}.float-card b{font-size:8px;line-height:1.05;max-width:64px}.float-card small{font-size:6px}.float-plumbing{top:0;left:calc(50% - 37px)}.float-electric{top:14%;right:1%}.float-home{top:calc(50% - 37px);right:0}.float-small{right:7%;bottom:9%}.float-heating{bottom:0;left:calc(50% - 37px)}.float-water{left:7%;bottom:9%}.float-light{top:calc(50% - 37px);left:0}.float-install{top:14%;left:1%}.trust-row{margin-top:16px}.hero:after{bottom:70px}}
 @media(prefers-reduced-motion:reduce){.hero-3d *,.hero-3d:before{animation:none!important;scroll-behavior:auto!important}.reveal-ready{opacity:1;transform:none;transition:none}}
+/* Interactive 3D orbital navigation */
+.hero-3d{--tilt-x:0deg;--tilt-y:0deg;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .22s ease-out}
+.hero-3d .orbit-one{animation:orbitSpin 28s linear infinite}
+.hero-3d .orbit-two{animation:orbitSpin 38s linear infinite reverse}
+.float-card{cursor:pointer;text-decoration:none;will-change:transform,filter;transition:box-shadow .25s ease,border-color .25s ease,filter .25s ease}
+.float-card:hover,.float-card:focus-visible{z-index:5;filter:brightness(1.08);border-color:#fff;box-shadow:0 18px 38px #008cff66,0 0 0 5px #39baff25,inset 0 1px 0 #fff;outline:none;animation-play-state:paused}
+.float-card:focus-visible{outline:3px solid #65d4ff;outline-offset:4px}
+.hero-3d-core{backface-visibility:hidden}
+@keyframes orbitSpin{from{rotate:0deg}to{rotate:360deg}}
+@media(max-width:760px){.hero-3d{transform:none}.hero-3d .orbit-one,.hero-3d .orbit-two{animation-duration:42s}}
+@media(prefers-reduced-motion:reduce){.hero-3d,.hero-3d .orbit-one,.hero-3d .orbit-two{animation:none;transition:none;transform:none}}
+
 
 .reviews{background:#f1f6ff}.review-empty{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:26px 28px;border:1px solid #d8e5f6;border-radius:20px;background:#fff;box-shadow:0 12px 32px #153b6710}.review-empty h3{margin:0 0 7px;color:var(--navy);font-size:20px}.review-empty p{margin:0;color:var(--muted);line-height:1.55}.review-mark{font-size:38px;color:#0b7cff}@media(max-width:760px){.review-empty{display:block}.review-mark{margin-bottom:8px}}</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#" aria-label="MAXIMUM+"><span class="brand-word">MAXIMUM</span><span class="brand-plus">+</span></a><nav class="navlinks"><a href="#categories">Послуги</a><a href="#advantages">Переваги</a><a href="#catalog">Каталог</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a><a href="https://t.me/maximum_plus_ua" target="_blank" rel="noopener">Telegram-канал</a></nav><a class="cartbtn" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Замовити</a></div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Якість · Комфорт · Надійність</div><h1>MAXIMUM<span class="plus">+</span></h1><p><strong>Усе для дому — від покупки до професійного монтажу!</strong><br>Комплексний сервіс, який допомагає обрати потрібне, організувати доставку та монтаж.</p><div class="hero-actions"><a class="primary" href="#catalog">🛒 Перейти до каталогу →</a><a class="secondary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">➤ Зв’язатися з нами</a></div></div><div class="hero-3d" aria-hidden="true">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Якість · Комфорт · Надійність</div><h1>MAXIMUM<span class="plus">+</span></h1><p><strong>Усе для дому — від покупки до професійного монтажу!</strong><br>Комплексний сервіс, який допомагає обрати потрібне, організувати доставку та монтаж.</p><div class="hero-actions"><a class="primary" href="#catalog">🛒 Перейти до каталогу →</a><a class="secondary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">➤ Зв’язатися з нами</a></div></div><nav class="hero-3d" aria-label="Інтерактивні напрямки MAXIMUM+">
   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
   <div class="hero-3d-core"><span class="core-glow"></span><strong>MAXIMUM<span>+</span></strong><small>SMART HOME · SMART LIFE</small></div>
-  <div class="float-card float-plumbing"><span>🚿</span><b>Сантехніка</b></div>
-  <div class="float-card float-electric"><span>⚡</span><b>Електрика</b></div>
-  <div class="float-card float-home"><span>🧺</span><b>Побутова техніка</b></div>
-  <div class="float-card float-small"><span>🔌</span><b>Дрібна техніка</b></div>
-  <div class="float-card float-heating"><span>🔥</span><b>Опалення</b></div>
-  <div class="float-card float-water"><span>♨️</span><b>Водонагрівачі</b></div>
-  <div class="float-card float-light"><span>💡</span><b>Освітлення</b></div>
-  <div class="float-card float-install"><span>🛠️</span><b>Монтаж і доставка</b></div>
-</div></div><div class="wrap trust-row" id="advantages"><div class="trust-item"><span class="ico">◇</span><span><b>Висока якість</b><small>Перевірені рішення</small></span></div><div class="trust-item"><span class="ico">ϟ</span><span><b>Швидка доставка</b><small>Зручне отримання</small></span></div><div class="trust-item"><span class="ico">♢</span><span><b>Надійний сервіс</b><small>Підтримка на кожному етапі</small></span></div><div class="trust-item"><span class="ico">♡</span><span><b>Турбота про клієнта</b><small>Допомога та консультації</small></span></div></div></section>
+  <a class="float-card float-plumbing" href="#catalog" aria-label="Перейти до каталогу: Сантехніка"><span>🚿</span><b>Сантехніка</b></a>
+  <a class="float-card float-electric" href="#catalog" aria-label="Перейти до каталогу: Електрика"><span>⚡</span><b>Електрика</b></a>
+  <a class="float-card float-home" href="#catalog" aria-label="Перейти до каталогу: Побутова техніка"><span>🧺</span><b>Побутова техніка</b></a>
+  <a class="float-card float-small" href="#catalog" aria-label="Перейти до каталогу: Дрібна техніка"><span>🔌</span><b>Дрібна техніка</b></a>
+  <a class="float-card float-heating" href="#catalog" aria-label="Перейти до каталогу: Опалення"><span>🔥</span><b>Опалення</b></a>
+  <a class="float-card float-water" href="#catalog" aria-label="Перейти до каталогу: Водонагрівачі"><span>♨️</span><b>Водонагрівачі</b></a>
+  <a class="float-card float-light" href="#catalog" aria-label="Перейти до каталогу: Освітлення"><span>💡</span><b>Освітлення</b></a>
+  <a class="float-card float-install" href="#catalog" aria-label="Перейти до каталогу: Монтаж і доставка"><span>🛠️</span><b>Монтаж і доставка</b></a>
+</nav></div><div class="wrap trust-row" id="advantages"><div class="trust-item"><span class="ico">◇</span><span><b>Висока якість</b><small>Перевірені рішення</small></span></div><div class="trust-item"><span class="ico">ϟ</span><span><b>Швидка доставка</b><small>Зручне отримання</small></span></div><div class="trust-item"><span class="ico">♢</span><span><b>Надійний сервіс</b><small>Підтримка на кожному етапі</small></span></div><div class="trust-item"><span class="ico">♡</span><span><b>Турбота про клієнта</b><small>Допомога та консультації</small></span></div></div></section>
 <section id="categories"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Наші напрямки</div><h2>Що вам потрібно?</h2><p>Оберіть категорію — допоможемо з товаром або послугою.</p></div></div><div class="grid">
 <a class="tile" href="#catalog"><div class="ico">🚿</div><h3>Сантехніка</h3><p>Обладнання для ванної кімнати, кухні, водопостачання та опалення.</p></a>
 <a class="tile" href="#catalog"><div class="ico">💡</div><h3>Електрика</h3><p>Електротовари, освітлення, комплектуючі та електромонтажні роботи.</p></a>
 <a class="tile" href="#catalog"><div class="ico">🧺</div><h3>Побутова техніка</h3><p>Допомога з вибором техніки та організацією доставки й підключення.</p></a>
 <a class="tile" href="#catalog"><div class="ico">🔌</div><h3>Дрібна побутова техніка</h3><p>Електрочайники, кавоварки, блендери, міксери, мультиварки, м’ясорубки, тостери, праски, фени, пилососи та вентилятори.</p></a>
+
+<a class="tile" href="#catalog"><div class="ico">🔥</div><h3>Опалення та водонагрів</h3><p>Рішення для опалення, гарячого водопостачання та комфортного мікроклімату.</p></a>
+<a class="tile" href="#catalog"><div class="ico">🛠️</div><h3>Інструменти й обладнання</h3><p>Інструменти, витратні матеріали, комплектуючі та аксесуари для дому й ремонту.</p></a>
+<a class="tile" href="#catalog"><div class="ico">🏠</div><h3>Товари для дому</h3><p>Практичні рішення для кухні, ванної кімнати та облаштування оселі.</p></a>
+<a class="tile" href="#contacts"><div class="ico">🚚</div><h3>Доставка та монтаж</h3><p>Допомога з організацією доставки, встановлення та підключення обладнання.</p></a>
 </div></div></section>
 <section class="catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Каталог напрямків MAXIMUM+</div><h2>Підбір товарів і послуг</h2><p>Оберіть напрямок — менеджер уточнить наявність, ціну та терміни.</p></div></div><div class="notice"><b>Каталог товарів підключається.</b> Наразі на сайті доступні напрямки для запиту на підбір. Фактичні товари, фото, ціни та залишки з’являться після підключення перевірених позицій із бази MAXIMUM+.</div><div class="product-grid">
 <article class="product"><div class="emoji">🚿</div><h3>Підбір сантехніки</h3><p>Допоможемо підібрати обладнання під ваші розміри та бюджет.</p><button class="primary" data-start="plumbing">Замовити консультацію</button></article>
 <article class="product"><div class="emoji">⚡</div><h3>Електромонтаж</h3><p>Залиште запит на консультацію або виконання електричних робіт.</p><button class="primary" data-start="electric">Замовити послугу</button></article>
 <article class="product"><div class="emoji">🧺</div><h3>Підбір техніки</h3><p>Допоможемо знайти побутову техніку та узгодити підключення.</p><button class="primary" data-start="appliances">Залишити запит</button></article>
 <article class="product"><div class="emoji">🔌</div><h3>Дрібна побутова техніка</h3><p>Електрочайники, кавоварки, блендери, міксери, мультиварки та інші електроприлади.</p><button class="primary" data-start="small_appliances">Залишити запит</button></article>
+
+<article class="product"><div class="emoji">🔥</div><h3>Опалення та водонагрів</h3><p>Підбір рішень для опалення, бойлерів та гарячого водопостачання.</p><a class="primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Запитати менеджера</a></article>
+<article class="product"><div class="emoji">🛠️</div><h3>Інструменти й аксесуари</h3><p>Підбір інструментів, обладнання та супутніх товарів для дому й ремонту.</p><a class="primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Запитати менеджера</a></article>
+<article class="product"><div class="emoji">🏠</div><h3>Товари для дому</h3><p>Допоможемо підібрати потрібні товари для облаштування оселі.</p><a class="primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Залишити запит</a></article>
+<article class="product"><div class="emoji">🚚</div><h3>Доставка та монтаж</h3><p>Узгодимо можливість доставки, встановлення та підключення обладнання.</p><a class="primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Замовити консультацію</a></article>
 </div></div></section>
 <section id="how"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Просто та зручно</div><h2>Як усе відбувається</h2></div></div><div class="steps"><div class="step"><b>КРОК 01</b><h3>Залишаєте заявку</h3><p>Опишіть товар, проблему або потрібну послугу.</p></div><div class="step"><b>КРОК 02</b><h3>Узгоджуємо деталі</h3><p>Уточнюємо характеристики, ціну, наявність і терміни.</p></div><div class="step"><b>КРОК 03</b><h3>Супроводжуємо</h3><p>Допомагаємо з покупкою, доставкою та організацією робіт.</p></div></div></div></section>
 <section class="reviews" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Думка клієнтів</div><h2>Відгуки</h2><p>Відкритий зворотний зв’язок допомагає нам ставати кращими.</p></div></div><div class="review-empty"><div><h3>Ваш відгук може бути першим</h3><p>Ми ще не публікували підтверджені відгуки на сайті. Напишіть нам у Telegram після звернення — з дозволу клієнта додамо його відгук сюди.</p></div><div class="review-mark" aria-hidden="true">💬</div></div></div></section>
@@ -123,6 +145,21 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealTargets.forEach(el => revealObserver.observe(el));
 } else {
   revealTargets.forEach(el => el.classList.add('is-visible'));
+}
+// Pointer parallax for the orbital hero; disabled for touch and reduced-motion users.
+const orbitalHero = document.querySelector('.hero-3d');
+if (orbitalHero && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  orbitalHero.addEventListener('pointermove', event => {
+    const r = orbitalHero.getBoundingClientRect();
+    const px = (event.clientX - r.left) / r.width - 0.5;
+    const py = (event.clientY - r.top) / r.height - 0.5;
+    orbitalHero.style.setProperty('--tilt-y', (px * 5).toFixed(2) + 'deg');
+    orbitalHero.style.setProperty('--tilt-x', (-py * 4).toFixed(2) + 'deg');
+  });
+  orbitalHero.addEventListener('pointerleave', () => {
+    orbitalHero.style.setProperty('--tilt-x', '0deg');
+    orbitalHero.style.setProperty('--tilt-y', '0deg');
+  });
 }
 // Subtle 3D tilt for cards on pointer devices; touch users keep natural scrolling.
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
