@@ -122,8 +122,8 @@ const showMessage=(text,isError=false)=>{message.textContent=text;message.classL
 let signupLockedUntil=0;
 const signupErrorText=(err)=>{
   const raw=String(err?.message||'');
-  if(err?.status===429||err?.code==='over_email_send_rate_limit'||/rate.?limit|after \\d+ seconds/i.test(raw)){
-    const seconds=raw.match(/after (\\d+) seconds/i)?.[1]||'40';
+  if(err?.status===429||err?.code==='over_email_send_rate_limit'||/rate.?limit|after \d+ seconds/i.test(raw)){
+    const seconds=raw.match(/after (\d+) seconds/i)?.[1]||'40';
     signupLockedUntil=Date.now()+Math.max(40,Number(seconds))*1000;
     return 'Лист підтвердження вже нещодавно запитували. Зачекайте '+seconds+' секунд і перевірте папки «Вхідні» та «Спам». Не натискайте кнопку повторно кілька разів.';
   }
