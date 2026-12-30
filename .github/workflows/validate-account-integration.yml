@@ -32,7 +32,7 @@ jobs:
               "auth.signUp({phone,password",
               "signInWithPassword({phone",
               "session.user.phone",
-              "resetPassword",
+              "forgotPasswordButton",
           ]
           missing = [item for item in required if item not in script]
           if missing:
