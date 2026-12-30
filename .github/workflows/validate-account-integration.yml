@@ -29,13 +29,20 @@ jobs:
               "https://maximum-plus-crm.onrender.com",
               "/api/customer-account/profile",
               "/api/customer-account/orders",
-              "email_confirmed_at",
+              "auth.signUp({phone,password",
+              "signInWithPassword({phone",
+              "session.user.phone",
+              "resetPassword",
           ]
           missing = [item for item in required if item not in script]
           if missing:
               raise SystemExit("Missing expected integration items: " + ", ".join(missing))
           if "SUPABASE_SERVICE_ROLE_KEY" in script or "service_role" in script:
               raise SystemExit("A privileged Supabase key must never appear in browser code.")
+          forbidden = ["signInWithPassword({email", "auth.signUp({email", "email_confirmed_at"]
+          present = [item for item in forbidden if item in script]
+          if present:
+              raise SystemExit("Email-based auth remnants found: " + ", ".join(present))
           Path("/tmp/maximum-account.mjs").write_text(script, encoding="utf-8")
           PY
       - name: Check account JavaScript syntax
