@@ -30,6 +30,7 @@ jobs:
               "/api/customer-account/profile",
               "/api/customer-account/orders",
               "auth.signUp({phone,password",
+              "options:{data:{full_name,phone}}",
               "signInWithPassword({phone",
               "session.user.phone",
               "forgotPasswordButton",
