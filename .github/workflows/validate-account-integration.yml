@@ -1,0 +1,59 @@
+name: Validate MAXIMUM+ website account integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-account-integration.yml"
+
+jobs:
+  account-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Extract Supabase account module
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          blocks = re.findall(r'<script type="module">\s*(.*?)\s*</script>', html, re.S)
+          if len(blocks) != 1:
+              raise SystemExit(f"Expected one account module, found {len(blocks)}")
+          script = blocks[0]
+          required = [
+              "https://maximum-plus-crm.onrender.com",
+              "/api/customer-account/profile",
+              "/api/customer-account/orders",
+              "auth.signUp({phone,password",
+              "options:{data:{full_name,phone}}",
+              "signInWithPassword({phone",
+              "session.user.phone",
+              "forgotPasswordButton",
+              "managerRecoveryComplete",
+              "/api/customer-account/password-reset/complete",
+              "await syncCustomerCRM(result.session)",
+              "if(result.session)",
+              "if(!profileResponse.ok)",
+              "if(!ordersResponse.ok)",
+              "customerOrders",
+          ]
+          missing = [item for item in required if item not in script]
+          if missing:
+              raise SystemExit("Missing expected integration items: " + ", ".join(missing))
+          if script.count("await syncCustomerCRM(result.session)") < 2:
+              raise SystemExit("Registration and login must both synchronize the authenticated session with CRM.")
+          if "SUPABASE_SERVICE_ROLE_KEY" in script or "service_role" in script:
+              raise SystemExit("A privileged Supabase key must never appear in browser code.")
+          forbidden = ["signInWithPassword({email", "auth.signUp({email", "email_confirmed_at"]
+          present = [item for item in forbidden if item in script]
+          if present:
+              raise SystemExit("Email-based auth remnants found: " + ", ".join(present))
+          Path("/tmp/maximum-account.mjs").write_text(script, encoding="utf-8")
+          PY
+      - name: Check account JavaScript syntax
+        run: node --check /tmp/maximum-account.mjs
