@@ -82,7 +82,7 @@
     </div>
     <div id="customerAccount" hidden>
       <div class="account-welcome">Ви увійшли до MAXIMUM+.</div>
-      <p id="customerName"></p><p id="customerPhone" class="account-muted"></p>
+      <p id="customerName"></p><p id="customerPhone" class="account-muted"></p><p id="customerAccountId" class="account-muted">ID акаунта: — (повідомте менеджеру під час перевірки)</p>
       <section class="customer-orders" aria-live="polite"><h3>Мої замовлення</h3><p id="customerOrders" class="account-muted">Завантажуємо замовлення…</p></section>
       <div class="account-welcome" style="margin:16px 0 10px">Дякуємо за реєстрацію в MAXIMUM+! Приєднуйтеся до нашої спільноти, щоб отримувати новини та пропозиції.</div>
       <a class="btn btn-primary account-submit" href="https://t.me/maximum_plus_ua" target="_blank" rel="noopener">Підписатися на Telegram-канал ↗</a>
@@ -157,7 +157,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.authTab)));
 document.getElementById('forgotPasswordButton').addEventListener('click',()=>{registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=false;accountView.hidden=true;showMessage('');});
 document.querySelectorAll('[data-back-login]').forEach(b=>b.addEventListener('click',()=>setTab('login')));
 function renderAccount(user){
- if(user){registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';document.getElementById('customerPhone').textContent=user.phone||'';}
+ if(user){registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';document.getElementById('customerPhone').textContent=user.phone||'';document.getElementById('customerAccountId').textContent='ID акаунта: '+(user.id||'—')+' (для звернення до менеджера)';}
  else{accountView.hidden=true;document.getElementById('customerOrders').textContent='Увійдіть, щоб переглянути замовлення.';setTab('register');}
 }
 async function syncCustomerCRM(session){
