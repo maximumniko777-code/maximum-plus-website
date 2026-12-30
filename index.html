@@ -58,21 +58,32 @@
     <div class="account-tabs"><button type="button" class="active" data-auth-tab="register">Реєстрація</button><button type="button" data-auth-tab="login">Вхід</button></div>
     <form id="registerForm" class="account-form">
       <label>Ім’я та прізвище<input name="full_name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ваше ім’я та прізвище"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
       <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" placeholder="+380 XX XXX XX XX"></label>
-      <p class="account-footnote">Для безпечної прив’язки профілю до CRM номер телефону має бути підтверджений у Supabase Auth.</p>
+      <p class="account-footnote">Вхід і відновлення пароля — через email. Телефон використовується як контакт для замовлень.</p>
       <label>Пароль<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Не менше 8 символів"></label>
       <label class="account-consent"><input name="consent" type="checkbox" required><span>Погоджуюся на обробку персональних даних для реєстрації та обслуговування замовлень.</span></label>
       <button class="btn btn-primary account-submit" type="submit">Створити акаунт</button>
     </form>
     <form id="loginForm" class="account-form" hidden>
-      <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" placeholder="+380 XX XXX XX XX"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
       <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn btn-primary account-submit" type="submit">Увійти</button>
-      <p class="account-footnote">Якщо забули пароль, зверніться до менеджера MAXIMUM+ для допомоги.</p>
+      <button class="account-link" id="forgotPasswordButton" type="button">Забули пароль?</button>
+    </form>
+    <form id="recoveryForm" class="account-form" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+      <button class="btn btn-primary account-submit" type="submit">Надіслати посилання для відновлення</button>
+      <button class="account-link" type="button" data-back-login>Повернутися до входу</button>
+    </form>
+    <form id="newPasswordForm" class="account-form" hidden>
+      <label>Новий пароль<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Не менше 8 символів"></label>
+      <button class="btn btn-primary account-submit" type="submit">Зберегти новий пароль</button>
     </form>
     <div id="customerAccount" hidden>
       <div class="account-welcome">Ви увійшли до MAXIMUM+.</div>
-      <p id="customerName"></p><p id="customerPhone" class="account-muted"></p><section class="customer-orders" aria-live="polite"><h3>Мої замовлення</h3><p id="customerOrders" class="account-muted">Завантажуємо замовлення…</p></section>
+      <p id="customerName"></p><p id="customerPhone" class="account-muted"></p>
+      <section class="customer-orders" aria-live="polite"><h3>Мої замовлення</h3><p id="customerOrders" class="account-muted">Завантажуємо замовлення…</p></section>
       <div class="account-welcome" style="margin:16px 0 10px">Дякуємо за реєстрацію в MAXIMUM+! Приєднуйтеся до нашої спільноти, щоб отримувати новини та пропозиції.</div>
       <a class="btn btn-primary account-submit" href="https://t.me/maximum_plus_ua" target="_blank" rel="noopener">Підписатися на Telegram-канал ↗</a>
       <a class="btn btn-glass account-submit" style="margin-top:9px;color:#087cff;border-color:#cfe2f7;background:#f4f9ff" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Відкрити Telegram-бот ↗</a>
@@ -119,39 +130,86 @@ const dialog=document.getElementById('accountDialog');
 const message=document.getElementById('accountMessage');
 const registerForm=document.getElementById('registerForm');
 const loginForm=document.getElementById('loginForm');
+const recoveryForm=document.getElementById('recoveryForm');
+const newPasswordForm=document.getElementById('newPasswordForm');
 const accountView=document.getElementById('customerAccount');
 const tabs=[...document.querySelectorAll('[data-auth-tab]')];
 const showMessage=(text,isError=false)=>{message.textContent=text;message.classList.toggle('error',isError);message.setAttribute('role',isError?'alert':'status');};
 const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('0'))digits='38'+digits;if(!digits.startsWith('380')||digits.length!==12)throw new Error('Введіть український номер у форматі +380XXXXXXXXX.');return '+'+digits;};
-const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер телефону вже зареєстрований. Перейдіть на вкладку «Вхід».';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Увімкніть Phone provider.';return raw||'Не вдалося зареєструватися. Перевірте дані та спробуйте ще раз.';};
-const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
+const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|email.*already/i.test(raw))return 'Цей email уже зареєстрований. Перейдіть на вкладку «Вхід».';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';return raw||'Не вдалося виконати дію. Перевірте дані та спробуйте ще раз.';};
+const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';recoveryForm.hidden=true;newPasswordForm.hidden=true;accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
 const CRM_API='https://maximum-plus-crm.onrender.com';
-document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null);if(session)syncCustomerCRM(session); }));
+const redirectUrl=()=>window.location.origin+window.location.pathname;
+document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null);if(session)await syncCustomerCRM(session);}));
 document.querySelector('.account-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.authTab)));
-function renderAccount(user){if(user){registerForm.hidden=true;loginForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';document.getElementById('customerPhone').textContent=user.phone||user.user_metadata?.phone||'';}else{accountView.hidden=true;document.getElementById('customerOrders').textContent='Увійдіть, щоб переглянути замовлення.';setTab('register');}}
+document.getElementById('forgotPasswordButton').addEventListener('click',()=>{registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=false;accountView.hidden=true;showMessage('');});
+document.querySelectorAll('[data-back-login]').forEach(b=>b.addEventListener('click',()=>setTab('login')));
+function renderAccount(user){
+ if(user){registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;newPasswordForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';document.getElementById('customerPhone').textContent=user.user_metadata?.phone||'';}
+ else{accountView.hidden=true;document.getElementById('customerOrders').textContent='Увійдіть, щоб переглянути замовлення.';setTab('register');}
+}
 async function syncCustomerCRM(session){
  const ordersNode=document.getElementById('customerOrders');
- if(!session?.access_token||!session.user){return;}
- if(!session.user.phone_confirmed_at){ordersNode.textContent='Підтвердіть номер телефону в Supabase Auth. Після підтвердження профіль буде прив’язано до CRM.';showMessage('Акаунт активний, але номер телефону ще не підтверджений. Профіль CRM поки не створено.',true);return;}
+ if(!session?.access_token||!session.user)return;
+ if(!session.user.email_confirmed_at){ordersNode.textContent='Підтвердіть email за посиланням у листі. Після підтвердження профіль буде прив’язано до CRM.';showMessage('Email ще не підтверджено. Профіль CRM поки не створено.',true);return;}
  ordersNode.textContent='Завантажуємо замовлення…';
  const headers={'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'};
  try{
-  const profileResponse=await fetch(CRM_API+'/api/customer-account/profile',{method:'POST',headers,body:JSON.stringify({full_name:session.user.user_metadata?.full_name||'Клієнт MAXIMUM+',city:'Миколаїв'})});
+  const profileResponse=await fetch(CRM_API+'/api/customer-account/profile',{method:'POST',headers,body:JSON.stringify({full_name:session.user.user_metadata?.full_name||'Клієнт MAXIMUM+',phone:session.user.user_metadata?.phone||'',city:'Миколаїв'})});
   const profileData=await profileResponse.json().catch(()=>({}));
   if(!profileResponse.ok)throw new Error(profileData.detail||'Не вдалося пов’язати профіль із CRM.');
   const ordersResponse=await fetch(CRM_API+'/api/customer-account/orders',{headers:{'Authorization':'Bearer '+session.access_token}});
   const ordersData=await ordersResponse.json().catch(()=>[]);
   if(!ordersResponse.ok)throw new Error(ordersData.detail||'Профіль створено, але замовлення поки недоступні.');
   ordersNode.replaceChildren();
-  if(!Array.isArray(ordersData)||ordersData.length===0){ordersNode.textContent='Поки що замовлень немає.';}
-  else{ordersData.forEach(order=>{const item=document.createElement('div');item.className='customer-order';const title=document.createElement('strong');title.textContent='Замовлення №'+String(order.order_number);const details=document.createElement('span');const amount=Number(order.total_amount||0).toLocaleString('uk-UA');const date=order.created_at?new Date(order.created_at).toLocaleDateString('uk-UA'):'';details.textContent='Статус: '+String(order.status||'—')+' · Сума: '+amount+' грн'+(date?' · '+date:'');item.append(title,details);ordersNode.append(item);});}
+  if(!Array.isArray(ordersData)||ordersData.length===0)ordersNode.textContent='Поки що замовлень немає.';
+  else ordersData.forEach(order=>{const item=document.createElement('div');item.className='customer-order';const title=document.createElement('strong');title.textContent='Замовлення №'+String(order.order_number);const details=document.createElement('span');const amount=Number(order.total_amount||0).toLocaleString('uk-UA');const date=order.created_at?new Date(order.created_at).toLocaleDateString('uk-UA'):'';details.textContent='Статус: '+String(order.status||'—')+' · Сума: '+amount+' грн'+(date?' · '+date:'');item.append(title,details);ordersNode.append(item);});
   showMessage('Профіль пов’язано з CRM. Тут відображаються лише ваші замовлення.');
  }catch(error){ordersNode.textContent='Не вдалося завантажити дані CRM. Спробуйте пізніше або зверніться до менеджера.';showMessage(error.message||'Помилка з’єднання з CRM.',true);}
 }
-registerForm.addEventListener('submit',async e=>{e.preventDefault();const data=new FormData(registerForm);const full_name=String(data.get('full_name')).trim();let phone;try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}const password=String(data.get('password'));if(!data.get('consent'))return showMessage('Потрібна згода на обробку персональних даних.',true);const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Створюємо акаунт…';showMessage('');try{const {data:result,error}=await supabaseClient.auth.signUp({phone,password,options:{data:{full_name,phone}}});if(error)throw error;registerForm.reset();if(result.session){renderAccount(result.user);await syncCustomerCRM(result.session);}else{showMessage('Акаунт створено. Завершіть підтвердження номера та увійдіть. Після входу профіль буде прив’язано до CRM.');}}catch(err){showMessage(signupErrorText(err),true);}finally{submit.disabled=false;submit.textContent='Створити акаунт';}});
-loginForm.addEventListener('submit',async e=>{e.preventDefault();const data=new FormData(loginForm);let phone;try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';try{const {data:result,error}=await supabaseClient.auth.signInWithPassword({phone,password:String(data.get('password'))});if(error)throw error;renderAccount(result.user);await syncCustomerCRM(result.session);}catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте номер телефону та пароль.',true);}finally{submit.disabled=false;submit.textContent='Увійти';}});
+registerForm.addEventListener('submit',async e=>{
+ e.preventDefault();const data=new FormData(registerForm);const full_name=String(data.get('full_name')).trim();let phone;
+ try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}
+ const email=String(data.get('email')).trim().toLowerCase();const password=String(data.get('password'));
+ if(!data.get('consent'))return showMessage('Потрібна згода на обробку персональних даних.',true);
+ const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Створюємо акаунт…';showMessage('');
+ try{
+  const {data:result,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name,phone},emailRedirectTo:redirectUrl()}});
+  if(error)throw error;registerForm.reset();
+  if(result.session){renderAccount(result.user);await syncCustomerCRM(result.session);}
+  else showMessage('Майже готово! Перейдіть за посиланням у листі, щоб підтвердити email, потім увійдіть у кабінет.');
+ }catch(err){showMessage(signupErrorText(err),true);}
+ finally{submit.disabled=false;submit.textContent='Створити акаунт';}
+});
+loginForm.addEventListener('submit',async e=>{
+ e.preventDefault();const data=new FormData(loginForm);const email=String(data.get('email')).trim().toLowerCase();
+ const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';
+ try{const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password:String(data.get('password'))});if(error)throw error;renderAccount(result.user);await syncCustomerCRM(result.session);}
+ catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте email та пароль.',true);}
+ finally{submit.disabled=false;submit.textContent='Увійти';}
+});
+recoveryForm.addEventListener('submit',async e=>{
+ e.preventDefault();const email=String(new FormData(recoveryForm).get('email')).trim().toLowerCase();
+ const submit=recoveryForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Надсилаємо…';
+ try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl()});if(error)throw error;recoveryForm.reset();showMessage('Якщо обліковий запис із таким email існує, надіслано інструкцію для відновлення пароля. Перевірте пошту.');}
+ catch(err){showMessage(err.message||'Не вдалося надіслати лист для відновлення.',true);}
+ finally{submit.disabled=false;submit.textContent='Надіслати посилання для відновлення';}
+});
+newPasswordForm.addEventListener('submit',async e=>{
+ e.preventDefault();const password=String(new FormData(newPasswordForm).get('password'));
+ const submit=newPasswordForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Зберігаємо…';
+ try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;newPasswordForm.reset();newPasswordForm.hidden=true;renderAccount((await supabaseClient.auth.getUser()).data.user);showMessage('Пароль успішно змінено.');}
+ catch(err){showMessage(err.message||'Не вдалося змінити пароль.',true);}
+ finally{submit.disabled=false;submit.textContent='Зберегти новий пароль';}
+});
+document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage(error.message,true);else renderAccount(null);});
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){dialog.showModal();registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=true;newPasswordForm.hidden=false;tabs.forEach(b=>b.classList.remove('active'));showMessage('Створіть новий пароль для свого акаунта.');return;}
+ if(dialog.open){renderAccount(session?.user||null);if(session&&event!=='TOKEN_REFRESHED')syncCustomerCRM(session);}
+});
+</script>message,true);return;}const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';try{const {data:result,error}=await supabaseClient.auth.signInWithPassword({phone,password:String(data.get('password'))});if(error)throw error;renderAccount(result.user);await syncCustomerCRM(result.session);}catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте номер телефону та пароль.',true);}finally{submit.disabled=false;submit.textContent='Увійти';}});
 document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage(error.message,true);else renderAccount(null);});
 supabaseClient.auth.onAuthStateChange((_event,session)=>{if(dialog.open){renderAccount(session?.user||null);if(session)syncCustomerCRM(session);}});
 </script>
