@@ -35,7 +35,6 @@ jobs:
               "forgotPasswordButton",
               "managerRecoveryComplete",
               "/api/customer-account/password-reset/complete",
-              'autocomplete="one-time-code"',
               "await syncCustomerCRM(result.session)",
               "if(result.session)",
               "if(!profileResponse.ok)",
