@@ -29,7 +29,7 @@ jobs:
               "https://maximum-plus-crm.onrender.com",
               "/api/customer-account/profile",
               "/api/customer-account/orders",
-              "phone_confirmed_at",
+              "email_confirmed_at",
           ]
           missing = [item for item in required if item not in script]
           if missing:
