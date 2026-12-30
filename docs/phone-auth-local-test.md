@@ -18,14 +18,11 @@ From the repository root:
 
 ```powershell
 supabase start
-$status = supabase status -o env | Out-String
-$envText = $status -replace '(?m)^([A-Z_]+)=', '$1='
-$envText | Set-Content .supabase-local.env
-```
-
-Then set the two values printed by `supabase status -o env` as environment variables and run:
-
-```powershell
+$envLines = supabase status -o env
+$apiLine = $envLines | Where-Object { $_ -match '^API_URL=' }
+$keyLine = $envLines | Where-Object { $_ -match '^ANON_KEY=' }
+$env:SUPABASE_URL = ($apiLine -split '=', 2)[1].Trim('"')
+$env:SUPABASE_ANON_KEY = ($keyLine -split '=', 2)[1].Trim('"')
 node scripts/test-phone-auth.mjs
 ```
 
