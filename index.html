@@ -60,7 +60,7 @@
       <label>Ім’я та прізвище<input name="full_name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ваше ім’я та прізвище"></label>
       <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" placeholder="+380 XX XXX XX XX"></label>
       <p class="account-footnote">Вхід за номером телефону та паролем без SMS-коду. Реєстрація запрацює лише після перевірки та налаштування Phone provider у Supabase; без SMS-підтвердження це не означає, що провайдер дозволить реєстрацію. Номер не підтверджує право доступу до старих замовлень.</p>
-      <label>Пароль<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Не менше 8 символів"></label>
+      <label>Пароль<input name="password" type="password" autocomplete="new-password" required minlength="12" placeholder="Не менше 12 символів"></label>
       <label class="account-consent"><input name="consent" type="checkbox" required><span>Погоджуюся на обробку персональних даних для реєстрації та обслуговування замовлень.</span></label>
       <button class="btn btn-primary account-submit" type="submit">Створити акаунт</button>
     </form>
@@ -135,7 +135,7 @@ const accountView=document.getElementById('customerAccount');
 const tabs=[...document.querySelectorAll('[data-auth-tab]')];
 const showMessage=(text,isError=false)=>{message.textContent=text;message.classList.toggle('error',isError);message.setAttribute('role',isError?'alert':'status');};
 const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('0'))digits='38'+digits;if(!digits.startsWith('380')||digits.length!==12)throw new Error('Введіть український номер у форматі +380XXXXXXXXX.');return '+'+digits;};
-const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер уже зареєстрований. Перейдіть на вкладку «Вхід».';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Потрібно налаштувати Phone provider без SMS-підтвердження.';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';return raw||'Не вдалося виконати дію. Перевірте дані та спробуйте ще раз.';};
+const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер уже зареєстрований. Перейдіть на вкладку «Вхід».';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Потрібно налаштувати Phone provider без SMS-підтвердження.';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 12 символів.';return raw||'Не вдалося виконати дію. Перевірте дані та спробуйте ще раз.';};
 const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';recoveryForm.hidden=true;accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
 const CRM_API='https://maximum-plus-crm.onrender.com';
 document.getElementById('managerRecoveryComplete').addEventListener('submit',async e=>{
