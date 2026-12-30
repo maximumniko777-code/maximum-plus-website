@@ -59,7 +59,7 @@
     <form id="registerForm" class="account-form">
       <label>Ім’я та прізвище<input name="full_name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Ваше ім’я та прізвище"></label>
       <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" placeholder="+380 XX XXX XX XX"></label>
-      <p class="account-footnote">Вхід за номером телефону та паролем. SMS для входу не використовується. Номер не вважається підтвердженим для доступу до старих замовлень.</p>
+      <p class="account-footnote">Вхід за номером телефону та паролем без SMS-коду. Реєстрація запрацює після налаштування Supabase без SMS-підтвердження. Номер не підтверджує право доступу до старих замовлень.</p>
       <label>Пароль<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Не менше 8 символів"></label>
       <label class="account-consent"><input name="consent" type="checkbox" required><span>Погоджуюся на обробку персональних даних для реєстрації та обслуговування замовлень.</span></label>
       <button class="btn btn-primary account-submit" type="submit">Створити акаунт</button>
@@ -71,7 +71,7 @@
       <button class="account-link" id="forgotPasswordButton" type="button">Забули пароль?</button>
     </form>
     <div id="recoveryForm" class="account-form" hidden>
-      <p class="account-footnote">Для відновлення доступу без платних SMS зверніться до менеджера MAXIMUM+. Менеджер має перевірити особу та допомогти скинути пароль через захищену панель. Не надсилайте пароль або коди підтвердження в чат.</p>
+      <p class="account-footnote">Для відновлення доступу без платних SMS зверніться до менеджера MAXIMUM+. Менеджер перевірить особу та пояснить безпечний порядок відновлення доступу. Не надсилайте пароль або коди підтвердження в чат.</p>
       <a class="btn btn-primary account-submit" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Звернутися до менеджера ↗</a>
       <button class="account-link" type="button" data-back-login>Повернутися до входу</button>
     </div>
