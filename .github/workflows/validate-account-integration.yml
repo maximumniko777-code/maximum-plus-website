@@ -1,0 +1,42 @@
+name: Validate MAXIMUM+ website account integration
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-account-integration.yml"
+
+jobs:
+  account-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Extract Supabase account module
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          blocks = re.findall(r'<script type="module">\s*(.*?)\s*</script>', html, re.S)
+          if len(blocks) != 1:
+              raise SystemExit(f"Expected one account module, found {len(blocks)}")
+          script = blocks[0]
+          required = [
+              "https://maximum-plus-crm.onrender.com",
+              "/api/customer-account/profile",
+              "/api/customer-account/orders",
+              "phone_confirmed_at",
+          ]
+          missing = [item for item in required if item not in script]
+          if missing:
+              raise SystemExit("Missing expected integration items: " + ", ".join(missing))
+          if "SUPABASE_SERVICE_ROLE_KEY" in script or "service_role" in script:
+              raise SystemExit("A privileged Supabase key must never appear in browser code.")
+          Path("/tmp/maximum-account.mjs").write_text(script, encoding="utf-8")
+          PY
+      - name: Check account JavaScript syntax
+        run: node --check /tmp/maximum-account.mjs
