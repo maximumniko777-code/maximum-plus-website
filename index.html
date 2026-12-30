@@ -186,7 +186,7 @@ registerForm.addEventListener('submit',async e=>{
  if(!data.get('consent'))return showMessage('Потрібна згода на обробку персональних даних.',true);
  const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Створюємо акаунт…';showMessage('');
  try{
-  const {data:result,error}=await supabaseClient.auth.signUp({phone,password,options:{data:{full_name}}});
+  const {data:result,error}=await supabaseClient.auth.signUp({phone,password,options:{data:{full_name,phone}}});
   if(error)throw error;registerForm.reset();
   if(result.session){renderAccount(result.user);await syncCustomerCRM(result.session);}
   else showMessage('Supabase очікує підтвердження телефону. Щоб не використовувати платні SMS, адміністратор має налаштувати Phone provider без підтвердження номера; до цього реєстрація не завершена.',true);
