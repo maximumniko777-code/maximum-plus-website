@@ -33,10 +33,17 @@ jobs:
               "signInWithPassword({phone",
               "session.user.phone",
               "forgotPasswordButton",
+              "await syncCustomerCRM(result.session)",
+              "if(result.session)",
+              "if(!profileResponse.ok)",
+              "if(!ordersResponse.ok)",
+              "customerOrders",
           ]
           missing = [item for item in required if item not in script]
           if missing:
               raise SystemExit("Missing expected integration items: " + ", ".join(missing))
+          if script.count("await syncCustomerCRM(result.session)") < 2:
+              raise SystemExit("Registration and login must both synchronize the authenticated session with CRM.")
           if "SUPABASE_SERVICE_ROLE_KEY" in script or "service_role" in script:
               raise SystemExit("A privileged Supabase key must never appear in browser code.")
           forbidden = ["signInWithPassword({email", "auth.signUp({email", "email_confirmed_at"]
