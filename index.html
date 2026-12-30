@@ -200,17 +200,14 @@ recoveryForm.addEventListener('submit',async e=>{
 newPasswordForm.addEventListener('submit',async e=>{
  e.preventDefault();const password=String(new FormData(newPasswordForm).get('password'));
  const submit=newPasswordForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Зберігаємо…';
- try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;newPasswordForm.reset();newPasswordForm.hidden=true;renderAccount((await supabaseClient.auth.getUser()).data.user);showMessage('Пароль успішно змінено.');}
+ try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;newPasswordForm.reset();newPasswordForm.hidden=true;const {data}=await supabaseClient.auth.getUser();renderAccount(data.user);showMessage('Пароль успішно змінено.');}
  catch(err){showMessage(err.message||'Не вдалося змінити пароль.',true);}
  finally{submit.disabled=false;submit.textContent='Зберегти новий пароль';}
 });
 document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage(error.message,true);else renderAccount(null);});
 supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){dialog.showModal();registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=true;newPasswordForm.hidden=false;tabs.forEach(b=>b.classList.remove('active'));showMessage('Створіть новий пароль для свого акаунта.');return;}
+ if(event==='PASSWORD_RECOVERY'){if(!dialog.open)dialog.showModal();registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=true;newPasswordForm.hidden=false;tabs.forEach(b=>b.classList.remove('active'));showMessage('Створіть новий пароль для свого акаунта.');return;}
  if(dialog.open){renderAccount(session?.user||null);if(session&&event!=='TOKEN_REFRESHED')syncCustomerCRM(session);}
 });
-</script>message,true);return;}const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';try{const {data:result,error}=await supabaseClient.auth.signInWithPassword({phone,password:String(data.get('password'))});if(error)throw error;renderAccount(result.user);await syncCustomerCRM(result.session);}catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте номер телефону та пароль.',true);}finally{submit.disabled=false;submit.textContent='Увійти';}});
-document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage(error.message,true);else renderAccount(null);});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{if(dialog.open){renderAccount(session?.user||null);if(session)syncCustomerCRM(session);}});
 </script>
 </body></html>
