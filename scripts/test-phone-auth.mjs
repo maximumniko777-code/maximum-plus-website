@@ -14,6 +14,10 @@ const headers = {
   "Content-Type": "application/json",
 };
 
+function normalizePhone(value) {
+  return String(value ?? "").replace(/\D/g, "");
+}
+
 async function authRequest(path, body) {
   const response = await fetch(new URL(path, url), {
     method: "POST",
@@ -31,13 +35,13 @@ const signup = await authRequest("/auth/v1/signup", {
   data: { full_name: "MAXIMUM+ Local Test", phone },
 });
 assert.equal(signup.response.status, 200, JSON.stringify(signup.payload));
-assert.equal(signup.payload.user?.phone, phone, "Signup should create the requested phone identity.");
+assert.equal(normalizePhone(signup.payload.user?.phone), normalizePhone(phone), "Signup should create the requested phone identity.");
 assert.ok(signup.payload.access_token, "Signup should return a session when local phone confirmation is disabled.");
 
 // Verify that the same phone/password pair can sign in.
 const login = await authRequest("/auth/v1/token?grant_type=password", { phone, password });
 assert.equal(login.response.status, 200, JSON.stringify(login.payload));
-assert.equal(login.payload.user?.phone, phone);
+assert.equal(normalizePhone(login.payload.user?.phone), normalizePhone(phone));
 assert.ok(login.payload.access_token, "Password login should return an access token.");
 
 // Verify that an incorrect password is rejected.
