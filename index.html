@@ -71,8 +71,13 @@
       <button class="account-link" id="forgotPasswordButton" type="button">Забули пароль?</button>
     </form>
     <div id="recoveryForm" class="account-form" hidden>
-      <p class="account-footnote">Для відновлення доступу без платних SMS зверніться до менеджера MAXIMUM+. Менеджер перевірить особу та пояснить безпечний порядок відновлення доступу. Не надсилайте пароль або коди підтвердження в чат.</p>
+      <p class="account-footnote">Спочатку зверніться до менеджера MAXIMUM+. Після незалежної перевірки особи менеджер видасть одноразовий код, який діє 15 хвилин. Введіть отриманий код тут. Не передавайте його стороннім.</p>
       <a class="btn btn-primary account-submit" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Звернутися до менеджера ↗</a>
+      <form id="managerRecoveryComplete" class="account-form">
+        <label>Одноразовий код<input name="token" autocomplete="one-time-code" required minlength="32" maxlength="128"></label>
+        <label>Новий пароль<input name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+        <button class="btn btn-primary account-submit" type="submit">Встановити новий пароль</button>
+      </form>
       <button class="account-link" type="button" data-back-login>Повернутися до входу</button>
     </div>
     <div id="customerAccount" hidden>
@@ -133,6 +138,17 @@ const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if
 const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер уже зареєстрований. Перейдіть на вкладку «Вхід».';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Потрібно налаштувати Phone provider без SMS-підтвердження.';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';return raw||'Не вдалося виконати дію. Перевірте дані та спробуйте ще раз.';};
 const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';recoveryForm.hidden=true;accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
 const CRM_API='https://maximum-plus-crm.onrender.com';
+document.getElementById('managerRecoveryComplete').addEventListener('submit',async e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const submit=e.target.querySelector('button[type=submit]');
+ submit.disabled=true;submit.textContent='Оновлюємо пароль…';showMessage('');
+ try{
+  const response=await fetch(CRM_API+'/api/customer-account/password-reset/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.detail||'Не вдалося оновити пароль.');
+  e.target.reset();setTab('login');showMessage('Пароль оновлено. Тепер увійдіть із новим паролем.');
+ }catch(err){showMessage(err.message||'Код недійсний або прострочений. Зверніться до менеджера для нового коду.',true);}
+ finally{submit.disabled=false;submit.textContent='Встановити новий пароль';}
+});
 const redirectUrl=()=>window.location.origin+window.location.pathname;
 document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null);if(session)await syncCustomerCRM(session);}));
 document.querySelector('.account-close').addEventListener('click',()=>dialog.close());
