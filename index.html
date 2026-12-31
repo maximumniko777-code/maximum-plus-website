@@ -73,6 +73,10 @@
     <div id="customerAccount" hidden>
       <div class="account-welcome">Ви увійшли до MAXIMUM+.</div>
       <p id="customerName"></p><p id="customerPhone" class="account-muted"></p>
+      <section class="account-orders" aria-labelledby="customerOrdersTitle">
+        <h3 id="customerOrdersTitle">Мої замовлення</h3>
+        <div id="customerOrders" aria-live="polite"><p class="account-muted">Замовлення з’являться після входу.</p></div>
+      </section>
       <div class="account-welcome" style="margin:16px 0 10px">Дякуємо за реєстрацію в MAXIMUM+! Приєднуйтеся до нашої спільноти, щоб отримувати новини та пропозиції.</div>
       <a class="btn btn-primary account-submit" href="https://t.me/maximum_plus_ua" target="_blank" rel="noopener">Підписатися на Telegram-канал ↗</a>
       <a class="btn btn-glass account-submit" style="margin-top:9px;color:#087cff;border-color:#cfe2f7;background:#f4f9ff" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Відкрити Telegram-бот ↗</a>
@@ -125,15 +129,56 @@ const showMessage=(text,isError=false)=>{message.textContent=text;message.classL
 const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('0'))digits='38'+digits;if(!digits.startsWith('380')||digits.length!==12)throw new Error('Введіть український номер у форматі +380XXXXXXXXX.');return '+'+digits;};
 const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер телефону вже зареєстрований. Перейдіть на вкладку «Вхід».';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Увімкніть Phone provider.';return raw||'Не вдалося зареєструватися. Перевірте дані та спробуйте ще раз.';};
 const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
-document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null);}));
+document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null,session?.access_token);}));
 document.querySelector('.account-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.authTab)));
-function renderAccount(user){if(user){registerForm.hidden=true;loginForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';document.getElementById('customerPhone').textContent=user.phone||user.user_metadata?.phone||'';showMessage('Ваш акаунт активний.');}else{accountView.hidden=true;setTab('register');}}
+const CUSTOMER_ACCOUNT_API='https://maximum-plus-crm.onrender.com/api/customer-account';
+async function renderCustomerOrders(accessToken){
+  const target=document.getElementById('customerOrders');
+  target.replaceChildren();
+  const profileResponse=await fetch(CUSTOMER_ACCOUNT_API+'/profile',{method:'POST',headers:{'Authorization':'Bearer '+accessToken,'Content-Type':'application/json'},body:'{}'});
+  const profileResult=await profileResponse.json().catch(()=>({}));
+  if(!profileResponse.ok)throw new Error(profileResult.detail||'Не вдалося завантажити профіль клієнта.');
+  const ordersResponse=await fetch(CUSTOMER_ACCOUNT_API+'/orders',{headers:{'Authorization':'Bearer '+accessToken}});
+  const orders=await ordersResponse.json().catch(()=>[]);
+  if(!ordersResponse.ok)throw new Error(orders.detail||'Не вдалося завантажити історію замовлень.');
+  if(!Array.isArray(orders)||orders.length===0){
+    const empty=document.createElement('p');empty.className='account-muted';empty.textContent='Поки що у вас немає замовлень.';target.append(empty);return;
+  }
+  for(const order of orders){
+    const item=document.createElement('article');item.className='account-welcome';item.style.margin='8px 0';item.style.textAlign='left';
+    const heading=document.createElement('strong');heading.textContent='Замовлення №'+String(order.order_number||order.id||'—');
+    const details=document.createElement('p');details.className='account-muted';
+    const amount=Number(order.total_amount||0).toLocaleString('uk-UA');
+    const date=order.created_at?new Date(order.created_at).toLocaleDateString('uk-UA'):'—';
+    details.textContent='Статус: '+String(order.status||'—')+' · Сума: '+amount+' грн · Дата: '+date;
+    item.append(heading,details);
+    if(order.description){const description=document.createElement('p');description.textContent=String(order.description);item.append(description);}
+    target.append(item);
+  }
+}
+async function renderAccount(user,accessToken){
+  if(user){
+    registerForm.hidden=true;loginForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));
+    document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';
+    document.getElementById('customerPhone').textContent=user.phone||user.user_metadata?.phone||'';
+    showMessage('Завантажуємо ваш особистий кабінет…');
+    try{
+      if(!accessToken){const sessionResult=await supabaseClient.auth.getSession();accessToken=sessionResult.data?.session?.access_token;}
+      if(!accessToken)throw new Error('Сесія завершилася. Увійдіть повторно.');
+      await renderCustomerOrders(accessToken);
+      showMessage('Ваш особистий кабінет оновлено.');
+    }catch(err){showMessage(err.message||'Не вдалося завантажити особистий кабінет.',true);}
+  }else{
+    accountView.hidden=true;setTab('register');
+    const orders=document.getElementById('customerOrders');if(orders)orders.replaceChildren();
+  }
+}
 registerForm.addEventListener('submit',async e=>{e.preventDefault();const data=new FormData(registerForm);const full_name=String(data.get('full_name')).trim();let phone;try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}const password=String(data.get('password'));if(!data.get('consent'))return showMessage('Потрібна згода на обробку персональних даних.',true);const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Надсилаємо заявку…';showMessage('');try{const response=await fetch('https://maximum-plus-crm.onrender.com/api/public/customer-registration',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({full_name,phone,password})});const result=await response.json();if(!response.ok)throw new Error(result.detail||'Не вдалося надіслати заявку.');registerForm.reset();showMessage('Заявку прийнято. Після перевірки менеджером зможете увійти за номером телефону та паролем. SMS і email не потрібні.');}catch(err){showMessage(err.message||'Не вдалося надіслати заявку.',true);}finally{submit.disabled=false;submit.textContent='Створити акаунт';}});
 async function internalAuthEmail(phone){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(phone));const hex=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');return 'customer-'+hex+'@accounts.maximum-plus.invalid';}
-loginForm.addEventListener('submit',async e=>{e.preventDefault();const data=new FormData(loginForm);let phone;try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';try{const email=await internalAuthEmail(phone);const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password:String(data.get('password'))});if(error){if(/email not confirmed/i.test(error.message||''))throw new Error('Заявка ще очікує підтвердження менеджера MAXIMUM+.');throw error;}renderAccount(result.user);showMessage('Вхід виконано успішно.');}catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте номер телефону та пароль.',true);}finally{submit.disabled=false;submit.textContent='Увійти';}});
+loginForm.addEventListener('submit',async e=>{e.preventDefault();const data=new FormData(loginForm);let phone;try{phone=normalizePhone(data.get('phone'));}catch(err){showMessage(err.message,true);return;}const submit=loginForm.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Входимо…';try{const email=await internalAuthEmail(phone);const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password:String(data.get('password'))});if(error){if(/email not confirmed/i.test(error.message||''))throw new Error('Заявка ще очікує підтвердження менеджера MAXIMUM+.');throw error;}await renderAccount(result.user,result.session?.access_token);showMessage('Вхід виконано успішно.');}catch(err){showMessage(err.message||'Не вдалося увійти. Перевірте номер телефону та пароль.',true);}finally{submit.disabled=false;submit.textContent='Увійти';}});
 document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage(error.message,true);else renderAccount(null);});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{if(dialog.open)renderAccount(session?.user||null);});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{if(dialog.open)void renderAccount(session?.user||null,session?.access_token);});
 </script>
 </body></html>
