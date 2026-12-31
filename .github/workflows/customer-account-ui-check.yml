@@ -40,6 +40,8 @@ jobs:
               raise SystemExit("Customer profile endpoint call is missing")
           if "CUSTOMER_ACCOUNT_API+'/orders'" not in matches[0]:
               raise SystemExit("Customer order endpoint call is missing")
+          if "CUSTOMER_ACCOUNT_API+'/password-reset/complete'" not in matches[0]:
+              raise SystemExit("Customer password recovery endpoint call is missing")
           if "target.innerHTML" in matches[0]:
               raise SystemExit("Account data must be rendered with safe DOM text nodes")
           PY
