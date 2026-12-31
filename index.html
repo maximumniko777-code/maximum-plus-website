@@ -187,7 +187,7 @@ async function renderCustomerOrders(accessToken){
 }
 async function renderAccount(user,accessToken){
   if(user){
-    registerForm.hidden=true;loginForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));
+    registerForm.hidden=true;loginForm.hidden=true;recoveryForm.hidden=true;accountView.hidden=false;tabs.forEach(b=>b.classList.remove('active'));
     document.getElementById('customerName').textContent=user.user_metadata?.full_name||'Клієнт MAXIMUM+';
     document.getElementById('customerPhone').textContent=user.phone||user.user_metadata?.phone||'';
     showMessage('Завантажуємо ваш особистий кабінет…');
