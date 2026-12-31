@@ -68,7 +68,15 @@
       <label>Номер телефону<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" placeholder="+380 XX XXX XX XX"></label>
       <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn btn-primary account-submit" type="submit">Увійти</button>
-      <p class="account-footnote">Якщо забули пароль, зверніться до менеджера MAXIMUM+ для допомоги.</p>
+      <button class="btn btn-glass account-submit" style="margin-top:8px" type="button" id="openRecovery">Маю код від менеджера — змінити пароль</button>
+      <p class="account-footnote">Якщо забули пароль, зверніться до менеджера MAXIMUM+ для перевірки особи та одноразового коду.</p>
+    </form>
+    <form id="recoveryForm" class="account-form" hidden>
+      <label>Одноразовий код від менеджера<input name="token" autocomplete="one-time-code" required minlength="32" maxlength="128"></label>
+      <label>Новий пароль<input name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <button class="btn btn-primary account-submit" type="submit">Оновити пароль</button>
+      <button class="btn btn-glass account-submit" type="button" id="backToLogin">Повернутися до входу</button>
+      <p class="account-footnote">Код діє 15 хвилин і може бути використаний лише один раз.</p>
     </form>
     <div id="customerAccount" hidden>
       <div class="account-welcome">Ви увійшли до MAXIMUM+.</div>
@@ -123,17 +131,36 @@ const dialog=document.getElementById('accountDialog');
 const message=document.getElementById('accountMessage');
 const registerForm=document.getElementById('registerForm');
 const loginForm=document.getElementById('loginForm');
+const recoveryForm=document.getElementById('recoveryForm');
 const accountView=document.getElementById('customerAccount');
 const tabs=[...document.querySelectorAll('[data-auth-tab]')];
+const CUSTOMER_ACCOUNT_API='https://maximum-plus-crm.onrender.com/api/customer-account';
 const showMessage=(text,isError=false)=>{message.textContent=text;message.classList.toggle('error',isError);message.setAttribute('role',isError?'alert':'status');};
 const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('0'))digits='38'+digits;if(!digits.startsWith('380')||digits.length!==12)throw new Error('Введіть український номер у форматі +380XXXXXXXXX.');return '+'+digits;};
 const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер телефону вже зареєстрований. Перейдіть на вкладку «Вхід».';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Увімкніть Phone provider.';return raw||'Не вдалося зареєструватися. Перевірте дані та спробуйте ще раз.';};
-const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
+const setTab=(tab)=>{registerForm.hidden=tab!=='register';loginForm.hidden=tab!=='login';recoveryForm.hidden=tab!=='recovery';accountView.hidden=true;tabs.forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));showMessage('');};
 document.querySelectorAll('.account-open').forEach(b=>b.addEventListener('click',async()=>{dialog.showModal();const {data:{session}}=await supabaseClient.auth.getSession();renderAccount(session?.user||null,session?.access_token);}));
 document.querySelector('.account-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.authTab)));
-const CUSTOMER_ACCOUNT_API='https://maximum-plus-crm.onrender.com/api/customer-account';
+document.getElementById('openRecovery').addEventListener('click',()=>setTab('recovery'));
+document.getElementById('backToLogin').addEventListener('click',()=>setTab('login'));
+recoveryForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=new FormData(recoveryForm);
+  const submit=recoveryForm.querySelector('button[type=submit]');
+  submit.disabled=true;submit.textContent='Оновлюємо пароль…';
+  try{
+    const response=await fetch(CUSTOMER_ACCOUNT_API+'/password-reset/complete',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token:String(data.get('token')).trim(),new_password:String(data.get('new_password'))})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.detail||'Не вдалося оновити пароль.');
+    recoveryForm.reset();setTab('login');showMessage('Пароль оновлено. Тепер увійдіть із новим паролем.');
+  }catch(err){showMessage(err.message||'Не вдалося оновити пароль.',true);}
+  finally{submit.disabled=false;submit.textContent='Оновити пароль';}
+});
 async function renderCustomerOrders(accessToken){
   const target=document.getElementById('customerOrders');
   target.replaceChildren();
