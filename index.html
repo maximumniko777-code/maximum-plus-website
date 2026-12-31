@@ -167,6 +167,8 @@ async function renderCustomerOrders(accessToken){
   const profileResponse=await fetch(CUSTOMER_ACCOUNT_API+'/profile',{method:'POST',headers:{'Authorization':'Bearer '+accessToken,'Content-Type':'application/json'},body:'{}'});
   const profileResult=await profileResponse.json().catch(()=>({}));
   if(!profileResponse.ok)throw new Error(profileResult.detail||'Не вдалося завантажити профіль клієнта.');
+  document.getElementById('customerName').textContent=profileResult.full_name||'Клієнт MAXIMUM+';
+  document.getElementById('customerPhone').textContent=profileResult.phone||'';
   const ordersResponse=await fetch(CUSTOMER_ACCOUNT_API+'/orders',{headers:{'Authorization':'Bearer '+accessToken}});
   const orders=await ordersResponse.json().catch(()=>[]);
   if(!ordersResponse.ok)throw new Error(orders.detail||'Не вдалося завантажити історію замовлень.');
