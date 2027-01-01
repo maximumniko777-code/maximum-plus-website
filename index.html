@@ -44,7 +44,16 @@
 
 .nav-account{display:flex;align-items:center;gap:9px}.nav-account .nav-cta{white-space:nowrap}
 .account-dialog{width:min(470px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:0;border-radius:24px;background:#fff;color:#12243b;box-shadow:0 30px 100px #00142f66}.account-dialog::backdrop{background:#020d1edb;backdrop-filter:blur(5px)}.account-panel{position:relative;padding:30px}.account-close{position:absolute;right:16px;top:12px;border:0;background:#edf5ff;color:#18365b;border-radius:50%;width:36px;height:36px;font-size:24px;cursor:pointer}.account-brand{font-size:23px;font-weight:1000;letter-spacing:-1px;color:#071a35}.account-brand span{color:#087cff}.account-panel h2{font-size:25px;letter-spacing:-1px;margin:13px 0 5px;color:#071a35}.account-intro,.account-footnote{font-size:12px;line-height:1.55;color:#60738b}.account-tabs{display:flex;gap:8px;margin:20px 0 16px;padding:4px;border-radius:12px;background:#edf5ff}.account-tabs button{flex:1;border:0;border-radius:9px;padding:10px;background:transparent;color:#48627f;font-weight:900;cursor:pointer}.account-tabs button.active{background:white;color:#087cff;box-shadow:0 3px 12px #092a5012}.account-form{display:grid;gap:12px}.account-form[hidden],#customerAccount[hidden]{display:none!important}
-.account-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}.account-nav button{border:1px solid #dce8f5;background:#f4f8fd;color:#35516f;border-radius:10px;padding:10px 6px;font-size:11px;font-weight:900;cursor:pointer}.account-nav button.active{background:#087cff;color:white;border-color:#087cff}.account-section{padding:14px;border:1px solid #dce8f5;border-radius:14px;background:#fbfdff;margin:10px 0}.account-section h3{margin:0 0 12px;color:#071a35;font-size:17px}.account-section[hidden]{display:none!important}.account-list{display:grid;gap:9px}.account-item{padding:12px;border:1px solid #dce8f5;border-radius:11px;background:white}.account-item strong{display:block;color:#102b4c}.account-item p{margin:5px 0 0;color:#60738b;font-size:12px;line-height:1.5}.account-item button{margin-top:8px;border:0;background:#edf5ff;color:#087cff;border-radius:8px;padding:8px 10px;font-weight:800}.account-support-link{display:flex;width:100%;margin-top:10px}.favorite-button{background:#edf5ff!important;color:#087cff!important;border:1px solid #cfe2f7!important}.account-profile-row{padding:10px 0;border-bottom:1px solid #e5edf6;font-size:13px}.account-profile-row:last-child{border-bottom:0}.account-profile-row span{display:block;color:#60738b;font-size:11px;margin-bottom:3px}
+.account-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}.account-nav button{border:1px solid #dce8f5;background:#f4f8fd;color:#35516f;border-radius:10px;padding:10px 6px;font-size:11px;font-weight:900;cursor:pointer}.account-nav button.active{background:#087cff;color:white;border-color:#087cff}.account-section{padding:14px;border:1px solid #dce8f5;border-radius:14px;background:#fbfdff;margin:10px 0}.account-section h3{margin:0 0 12px;color:#071a35;font-size:17px}.account-section[hidden]{display:none!important}.account-list{display:grid;gap:9px}.account-item{padding:12px;border:1px solid #dce8f5;border-radius:11px;background:white}.account-item strong{display:block;color:#102b4c}.account-item p{margin:5px 0 0;color:#60738b;font-size:12px;line-height:1.5}.account-item button{margin-top:8px;border:0;background:#edf5ff;color:#087cff;border-radius:8px;padding:8px 10px;font-weight:800}.account-support-link{display:flex;width:100%;margin-top:10px}.favorite-button{background:#edf5ff!important;color:#087cff!important;border:1px solid #cfe2f7!important}.account-profile-row{padding:10px 0;border-bottom:1px solid #e5edf6;font-size:13px}.account-profile-row:last-child{border-bottom:0}
+.delivery-request-form{display:grid;gap:11px;margin-top:16px}
+.delivery-request-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#18365b}
+.delivery-request-form input,.delivery-request-form select,.delivery-request-form textarea{width:100%;padding:12px 13px;border:1px solid #dce8f5;border-radius:11px;font:inherit;font-size:14px;background:white;color:#12243b}
+.delivery-request-form textarea{min-height:88px;resize:vertical}
+.delivery-request-message{font-size:12px;line-height:1.5;color:#08704b;min-height:18px}
+.delivery-request-list{display:grid;gap:9px;margin-top:14px}
+.delivery-request-item{padding:12px;border:1px solid #dce8f5;border-radius:11px;background:white}
+.delivery-request-item strong{display:block;color:#102b4c}
+.delivery-request-item p{margin:5px 0 0;color:#60738b;font-size:12px;line-height:1.5}.account-profile-row span{display:block;color:#60738b;font-size:11px;margin-bottom:3px}
 @media(max-width:420px){.account-panel{padding:22px}.account-nav button{font-size:10px;padding:9px 3px}}
 .account-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#18365b}.account-form input:not([type=checkbox]){width:100%;padding:12px 13px;border:1px solid #dce8f5;border-radius:11px;font:inherit;font-size:14px;outline:none}.account-form input:focus{border-color:#087cff;box-shadow:0 0 0 3px #087cff18}.account-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:start;gap:9px!important;font-weight:500!important;line-height:1.45}.account-consent input{margin-top:2px;accent-color:#087cff}.account-submit{width:100%;margin-top:4px}.account-link{border:0;background:transparent;color:#087cff;font-weight:800;cursor:pointer;padding:8px}.account-message{min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.5;color:#08704b}.account-message.error{color:#b42318}.account-welcome{padding:12px;border-radius:12px;background:#eaf8f2;color:#08704b;font-weight:800}.account-muted{color:#60738b;font-size:13px}.account-footnote{margin:12px 0 0}
 .shop-tools{display:flex;align-items:center;gap:14px;margin:22px 0 16px;flex-wrap:wrap}
@@ -129,9 +138,26 @@
         <div id="customerFavorites" class="account-list"><p class="account-muted">Поки немає обраних товарів.</p></div>
       </section>
       <section class="account-section" data-customer-panel="delivery" hidden>
-        <h3>Доставка та монтаж</h3>
-        <p class="account-muted">Інформацію про доставку й монтаж вашого замовлення уточнює менеджер. Надішліть запит — ми допоможемо узгодити адресу, час і послугу.</p>
-        <a class="btn btn-primary account-support-link" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Узгодити доставку або монтаж ↗</a>
+        <h3>Заявка на доставку та монтаж</h3>
+        <p class="account-muted">Заповніть форму. Заявка збережеться в CRM MAXIMUM+, а менеджер отримає окреме завдання для опрацювання.</p>
+        <form id="deliveryRequestForm" class="delivery-request-form">
+          <label>Потрібна послуга
+            <select name="service_type" required>
+              <option value="delivery">Доставка</option>
+              <option value="installation">Монтаж</option>
+              <option value="both" selected>Доставка та монтаж</option>
+            </select>
+          </label>
+          <label>Місто<input name="city" value="Миколаїв" minlength="2" maxlength="100" required></label>
+          <label>Адреса доставки / монтажу<input name="address" autocomplete="street-address" minlength="5" maxlength="500" placeholder="Вулиця, будинок, квартира" required></label>
+          <label>Бажана дата<input name="preferred_date" type="date"></label>
+          <label>Бажаний час<input name="preferred_time" maxlength="40" placeholder="Наприклад, після 15:00"></label>
+          <label>Коментар<textarea name="notes" maxlength="2000" placeholder="Що потрібно доставити або встановити?"></textarea></label>
+          <button class="btn btn-primary account-submit" type="submit">Надіслати заявку</button>
+          <p id="deliveryRequestMessage" class="delivery-request-message" role="status" aria-live="polite"></p>
+        </form>
+        <h3 style="margin-top:22px">Мої заявки</h3>
+        <div id="customerServiceRequests" class="delivery-request-list" aria-live="polite"><p class="account-muted">Завантажуємо заявки…</p></div>
       </section>
       <section class="account-section" data-customer-panel="documents" hidden>
         <h3>Мої документи</h3>
@@ -316,6 +342,59 @@ async function renderCustomerOrders(accessToken){
     target.append(item);
   }
 }
+async function renderCustomerServiceRequests(accessToken){
+  const target=document.getElementById('customerServiceRequests');
+  if(!target)return;
+  target.replaceChildren();
+  try{
+    const response=await fetch(CUSTOMER_ACCOUNT_API+'/service-requests',{headers:{'Authorization':'Bearer '+accessToken}});
+    const rows=await response.json().catch(()=>[]);
+    if(!response.ok)throw new Error(rows.detail||'Не вдалося завантажити заявки.');
+    if(!Array.isArray(rows)||rows.length===0){
+      const empty=document.createElement('p');empty.className='account-muted';empty.textContent='Поки що заявок на доставку або монтаж немає.';target.append(empty);return;
+    }
+    const labels={unassigned:'Прийнято — очікує менеджера',assigned:'Призначено майстра',accepted:'Майстер прийняв заявку',in_progress:'У роботі',blocked:'Потрібне уточнення',completed:'Виконано',cancelled:'Скасовано'};
+    for(const request of rows){
+      const item=document.createElement('article');item.className='delivery-request-item';
+      const heading=document.createElement('strong');heading.textContent=(request.title||'Заявка на доставку / монтаж')+(request.order_number?' · №'+request.order_number:'');
+      const status=document.createElement('p');status.textContent='Статус: '+(labels[request.status]||request.status||'На опрацюванні');
+      const date=document.createElement('p');date.textContent='Створено: '+(request.created_at?new Date(request.created_at).toLocaleString('uk-UA'):'—');
+      item.append(heading,status,date);
+      if(request.scheduled_at){const schedule=document.createElement('p');schedule.textContent='Узгоджений час: '+new Date(request.scheduled_at).toLocaleString('uk-UA');item.append(schedule);}
+      if(request.customer_visible_notes){const note=document.createElement('p');note.textContent=request.customer_visible_notes;item.append(note);}
+      target.append(item);
+    }
+  }catch(err){
+    const error=document.createElement('p');error.className='account-muted';error.textContent=err.message||'Не вдалося завантажити заявки.';target.append(error);
+  }
+}
+const deliveryRequestForm=document.getElementById('deliveryRequestForm');
+if(deliveryRequestForm)deliveryRequestForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button[type=submit]'),status=document.getElementById('deliveryRequestMessage');
+  const sessionResult=await supabaseClient.auth.getSession();
+  const accessToken=sessionResult.data?.session?.access_token;
+  if(!accessToken){status.textContent='Сесія завершилася. Увійдіть повторно.';return;}
+  const data=new FormData(form);
+  const payload={
+    service_type:String(data.get('service_type')||'both'),
+    city:String(data.get('city')||'').trim(),
+    address:String(data.get('address')||'').trim(),
+    preferred_date:String(data.get('preferred_date')||''),
+    preferred_time:String(data.get('preferred_time')||'').trim(),
+    notes:String(data.get('notes')||'').trim()
+  };
+  button.disabled=true;button.textContent='Надсилаємо…';status.textContent='';
+  try{
+    const response=await fetch(CUSTOMER_ACCOUNT_API+'/service-requests',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+accessToken},body:JSON.stringify(payload)});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.detail||'Не вдалося надіслати заявку.');
+    status.textContent=result.message||'Заявку прийнято.';
+    form.reset();
+    await renderCustomerServiceRequests(accessToken);
+  }catch(err){status.textContent=err.message||'Не вдалося надіслати заявку.';}
+  finally{button.disabled=false;button.textContent='Надіслати заявку';}
+});
 async function renderAccount(user,accessToken){
   if(user){
     currentCustomerId=String(user.id||'');setCustomerSection('profile');renderFavorites();
@@ -327,6 +406,7 @@ async function renderAccount(user,accessToken){
       if(!accessToken){const sessionResult=await supabaseClient.auth.getSession();accessToken=sessionResult.data?.session?.access_token;}
       if(!accessToken)throw new Error('Сесія завершилася. Увійдіть повторно.');
       await renderCustomerOrders(accessToken);
+      await renderCustomerServiceRequests(accessToken);
       showMessage('Ваш особистий кабінет оновлено.');
     }catch(err){showMessage(err.message||'Не вдалося завантажити особистий кабінет.',true);}
   }else{
