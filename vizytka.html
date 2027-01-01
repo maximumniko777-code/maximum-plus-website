@@ -51,12 +51,15 @@ main{width:min(100%,520px);margin:0 auto}.card{overflow:hidden;border:1px solid 
  .print-brand{font-size:17mm;line-height:1;font-weight:1000;letter-spacing:-1.4mm}.print-brand span{color:var(--cyan)}
  .print-slogan{max-width:78mm;margin:3mm 0 0;font-size:3.1mm;line-height:1.35;font-weight:800}
  .print-sub{margin:2mm 0 0;color:#d5eaff;font-size:2.35mm}
- .print-back{align-items:center;gap:4mm;padding:4mm;background:#fff}
- .print-qr{width:25mm;height:25mm;object-fit:contain;padding:1mm;border:0}
+ .print-back{display:block;padding:3mm 3.5mm;background:#fff;color:var(--navy)}
+ .print-back-title{margin:0 0 2mm;text-align:center;font-size:3.1mm;font-weight:1000;letter-spacing:.2mm}
+ .print-service-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:3mm;row-gap:1.25mm}
+ .print-service{font-size:2.35mm;line-height:1.15;font-weight:750;white-space:nowrap}
+ .print-contact-row{display:flex;align-items:center;gap:2.5mm;margin-top:2.2mm;padding-top:1.7mm;border-top:.25mm solid #dce8f5}
+ .print-qr{width:12mm;height:12mm;object-fit:contain;padding:.3mm;border:.2mm solid #dce8f5}
  .print-info{min-width:0;flex:1;color:var(--navy)}
- .print-info .print-brand-small{font-size:6mm;font-weight:1000;letter-spacing:-.4mm}
- .print-info p{margin:1.2mm 0;font-size:2.55mm;line-height:1.3;overflow-wrap:anywhere}
- .print-info .strong{font-weight:800}
+ .print-info p{margin:.65mm 0;font-size:2.05mm;line-height:1.2;overflow-wrap:anywhere}
+ .print-info .strong{font-size:2.35mm;font-weight:900}
 }
 </style>
 </head>
@@ -106,14 +109,25 @@ main{width:min(100%,520px);margin:0 auto}.card{overflow:hidden;border:1px solid 
 <div class="print-sub">Комплексний сервіс • Доставка • Професійний монтаж</div>
 </section>
 <section class="print-card print-back" aria-label="Зворотна сторона візитки">
+<div class="print-back-title">ТОВАРИ ТА ПОСЛУГИ MAXIMUM+</div>
+<div class="print-service-grid">
+<div class="print-service">🚿 Сантехніка</div>
+<div class="print-service">⚡ Електрика й освітлення</div>
+<div class="print-service">🧺 Велика побутова техніка</div>
+<div class="print-service">🔌 Мала побутова техніка</div>
+<div class="print-service">🔥 Опалення та бойлери</div>
+<div class="print-service">🛁 Ванна кімната</div>
+<div class="print-service">🏠 Товари для дому</div>
+<div class="print-service">🛠️ Доставка та монтаж</div>
+</div>
+<div class="print-contact-row">
 <img class="print-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;margin=8&amp;data=https%3A%2F%2Fmaximum-plus-website.onrender.com%2Fvizytka.html" alt="QR-код MAXIMUM+">
 <div class="print-info">
-<div class="print-brand-small">MAXIMUM+</div>
-<p class="strong">Скануйте QR-код — усі контакти тут</p>
-<p>maximum-plus-website.onrender.com/vizytka.html</p>
-<p>Telegram: @maximum_plus_ua</p>
-<p>Бот: @MaximumPlus_UA_Bot</p>
+<p class="strong">Скануйте QR — усі контакти та замовлення</p>
+<p>Сайт: maximum-plus-website.onrender.com</p>
+<p>Telegram: @maximum_plus_ua · Бот: @MaximumPlus_UA_Bot</p>
 <p>Миколаїв, вул. Кузнечна, 192 а/2</p>
+</div>
 </div>
 </section>
 </body>
