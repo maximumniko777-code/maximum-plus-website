@@ -44,6 +44,28 @@
 
 .nav-account{display:flex;align-items:center;gap:9px}.nav-account .nav-cta{white-space:nowrap}
 .account-dialog{width:min(470px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:0;border-radius:24px;background:#fff;color:#12243b;box-shadow:0 30px 100px #00142f66}.account-dialog::backdrop{background:#020d1edb;backdrop-filter:blur(5px)}.account-panel{position:relative;padding:30px}.account-close{position:absolute;right:16px;top:12px;border:0;background:#edf5ff;color:#18365b;border-radius:50%;width:36px;height:36px;font-size:24px;cursor:pointer}.account-brand{font-size:23px;font-weight:1000;letter-spacing:-1px;color:#071a35}.account-brand span{color:#087cff}.account-panel h2{font-size:25px;letter-spacing:-1px;margin:13px 0 5px;color:#071a35}.account-intro,.account-footnote{font-size:12px;line-height:1.55;color:#60738b}.account-tabs{display:flex;gap:8px;margin:20px 0 16px;padding:4px;border-radius:12px;background:#edf5ff}.account-tabs button{flex:1;border:0;border-radius:9px;padding:10px;background:transparent;color:#48627f;font-weight:900;cursor:pointer}.account-tabs button.active{background:white;color:#087cff;box-shadow:0 3px 12px #092a5012}.account-form{display:grid;gap:12px}.account-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#18365b}.account-form input:not([type=checkbox]){width:100%;padding:12px 13px;border:1px solid #dce8f5;border-radius:11px;font:inherit;font-size:14px;outline:none}.account-form input:focus{border-color:#087cff;box-shadow:0 0 0 3px #087cff18}.account-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:start;gap:9px!important;font-weight:500!important;line-height:1.45}.account-consent input{margin-top:2px;accent-color:#087cff}.account-submit{width:100%;margin-top:4px}.account-link{border:0;background:transparent;color:#087cff;font-weight:800;cursor:pointer;padding:8px}.account-message{min-height:20px;margin:12px 0 0;font-size:12px;line-height:1.5;color:#08704b}.account-message.error{color:#b42318}.account-welcome{padding:12px;border-radius:12px;background:#eaf8f2;color:#08704b;font-weight:800}.account-muted{color:#60738b;font-size:13px}.account-footnote{margin:12px 0 0}
+.shop-tools{display:flex;align-items:center;gap:14px;margin:22px 0 16px;flex-wrap:wrap}
+.shop-tools input,.cart-checkout input,.cart-checkout textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;background:white;color:var(--ink)}
+.shop-tools input{max-width:480px}
+.shop-product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white;display:flex;flex-direction:column}
+.shop-product img{width:100%;height:170px;object-fit:cover;background:#edf5ff}
+.shop-product .shop-product-body{padding:17px;display:flex;flex-direction:column;gap:8px;flex:1}
+.shop-product h3{font-size:15px;color:var(--navy);margin:0}
+.shop-product p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.shop-product .shop-meta{font-size:11px;color:var(--muted)}
+.shop-product .shop-price{font-weight:1000;color:var(--navy);font-size:18px;margin-top:auto}
+.shop-product button{width:100%;margin-top:8px}
+.shop-cart{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#f7fbff}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.cart-head h3{font-size:24px;color:var(--navy);margin:6px 0}
+.cart-items{display:grid;gap:10px;margin:16px 0}
+.cart-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:white;border:1px solid var(--line);border-radius:12px}
+.cart-line strong{font-size:13px}.cart-line small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.cart-controls{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cart-controls button{border:1px solid var(--line);background:#edf5ff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.cart-checkout{display:grid;gap:12px;max-width:650px}.cart-checkout label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#18365b}
+@media(max-width:650px){.shop-cart{padding:17px}.cart-line{align-items:flex-start}.shop-product img{height:140px}}
+
 
 </style>
 </head>
@@ -109,7 +131,7 @@
 <a class="category fade-up" id="service" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=82')"><div class="category-content"><span class="category-icon">🛠️</span><h3>Доставка та монтаж</h3><p>Організація доставки, встановлення й підключення.</p><span class="category-link">Обрати напрямок ↗</span></div></a>
 </div></div></section>
 <section class="section benefits" id="benefits"><div class="wrap"><div class="section-head"><div><div class="kicker" style="color:#5bd5ff">Чому MAXIMUM+</div><h2 style="color:white">Більше, ніж просто покупка</h2></div><p style="color:#c3d8f3">Супроводжуємо запит на кожному етапі — від першої консультації до організації доставки та монтажу.</p></div><div class="benefit-grid"><article class="benefit fade-up"><span class="icon">◇</span><h3>Допомога з вибором</h3><p>Пояснюємо характеристики та допомагаємо знайти потрібне рішення.</p></article><article class="benefit fade-up"><span class="icon">↗</span><h3>Зручне замовлення</h3><p>Залишайте запит онлайн — менеджер уточнить деталі.</p></article><article class="benefit fade-up"><span class="icon">🚚</span><h3>Доставка</h3><p>Допомагаємо організувати отримання обраних товарів.</p></article><article class="benefit fade-up"><span class="icon">🛠️</span><h3>Монтаж і сервіс</h3><p>Узгоджуємо можливість встановлення та підключення.</p></article></div></div></section>
-<section class="section catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="kicker">Каталог MAXIMUM+</div><h2>Знайдемо потрібне для вашого дому</h2></div><p>Працюємо з різними товарними напрямками. Надішліть запит, щоб уточнити актуальні моделі, вартість і наявність.</p></div><div class="catalog-banner"><div><h3>Актуальні товари, ціни та залишки — за запитом</h3><p>На сайті поки не відображається підтверджений онлайн-склад. Не показуємо вигадані ціни чи наявність: менеджер перевірить інформацію перед замовленням.</p></div><a class="btn btn-primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Запитати каталог ↗</a></div><div class="catalog-grid"><article class="catalog-card fade-up"><span class="emoji">🚿</span><h3>Сантехніка та душові системи</h3><p>Підбір обладнання для ванної кімнати, кухні та водопостачання.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article><article class="catalog-card fade-up"><span class="emoji">⚡</span><h3>Електрика й обладнання</h3><p>Освітлення, електротовари та комплектуючі.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article><article class="catalog-card fade-up"><span class="emoji">🧺</span><h3>Велика побутова техніка</h3><p>Холодильники, пральні машини, плити, духовки та інша техніка.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article><article class="catalog-card fade-up"><span class="emoji">🔌</span><h3>Мала побутова техніка</h3><p>Кавоварки, чайники, блендери, мультиварки, фени та пилососи.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article><article class="catalog-card fade-up"><span class="emoji">🔥</span><h3>Опалення та бойлери</h3><p>Рішення для опалення та гарячого водопостачання.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article><article class="catalog-card fade-up"><span class="emoji">🏠</span><h3>Товари для дому</h3><p>Різноманітні товари й аксесуари для облаштування оселі.</p><a href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Надіслати запит ↗</a></article></div></div></section>
+<section class="section catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="kicker">Каталог MAXIMUM+</div><h2>Знайдемо потрібне для вашого дому</h2></div><p>Працюємо з різними товарними напрямками. Надішліть запит, щоб уточнити актуальні моделі, вартість і наявність.</p></div><div class="catalog-banner"><div><h3>Каталог із CRM у реальному часі</h3><p>Показуємо лише активні товари з бази MAXIMUM+. Ціну та наявність менеджер остаточно підтвердить під час обробки замовлення.</p></div><button class="btn btn-primary" type="button" id="reloadCatalog">Оновити каталог ↻</button></div><div class="shop-tools"><input id="catalogSearch" type="search" placeholder="Знайти товар за назвою або артикулом" aria-label="Пошук товарів"><span id="catalogCount" class="account-muted">Завантажуємо каталог…</span></div><div id="liveCatalog" class="catalog-grid" aria-live="polite"><p class="account-muted">Завантажуємо товари MAXIMUM+…</p></div><section class="shop-cart" id="shoppingCart"><div class="cart-head"><div><div class="kicker">Ваше замовлення</div><h3>Кошик</h3></div><strong id="cartCount">0 товарів</strong></div><div id="cartItems" class="cart-items"><p class="account-muted">Кошик поки порожній.</p></div><div class="cart-checkout"><label>Місто<input id="checkoutCity" value="Миколаїв" maxlength="100"></label><label>Адреса доставки (за бажанням)<input id="checkoutAddress" maxlength="500" placeholder="Вкажіть адресу або уточніть із менеджером"></label><label>Коментар до замовлення<textarea id="checkoutNotes" rows="2" maxlength="2000" placeholder="Зручний час, монтаж або інші побажання"></textarea></label><button class="btn btn-primary" type="button" id="placeOrder" disabled>Оформити замовлення</button><p id="checkoutMessage" class="account-muted" role="status">Для оформлення потрібен вхід до особистого кабінету.</p></div></section></div></div></section>
 <section class="section" id="process"><div class="wrap"><div class="section-head"><div><div class="kicker">Три прості кроки</div><h2>Як ми працюємо</h2></div><p>Зрозумілий шлях від вашої потреби до узгодженого рішення.</p></div><div class="process-grid"><article class="process fade-up"><span class="number">КРОК 01</span><h3>Розкажіть, що потрібно</h3><p>Напишіть у Telegram, який товар або послуга вас цікавить.</p></article><article class="process fade-up"><span class="number">КРОК 02</span><h3>Уточнимо деталі</h3><p>Менеджер допоможе з характеристиками, ціною, наявністю та термінами.</p></article><article class="process fade-up"><span class="number">КРОК 03</span><h3>Організуємо наступні кроки</h3><p>Узгодимо замовлення, доставку та можливість професійного монтажу.</p></article></div></div></section>
 <section class="section reviews" id="reviews"><div class="wrap"><div class="section-head"><div><div class="kicker">Відкритість і довіра</div><h2>Відгуки клієнтів</h2></div><p>Ми цінуємо чесний зворотний зв’язок і публікуємо лише підтверджені відгуки.</p></div><div class="review-panel"><div><h3>Поділіться враженнями про MAXIMUM+</h3><p>Після консультації або замовлення напишіть нам у Telegram. За вашою згодою відгук зможе з’явитися на сайті.</p></div><div class="review-symbol">💬</div></div></div></section>
 <section class="section contact" id="contacts"><div class="wrap"><div class="section-head"><div><div class="kicker" style="color:#5bd5ff">Ми на зв’язку</div><h2>Почнімо з вашого запиту</h2></div><p>Потрібна консультація, товар, доставка чи монтаж? Напишіть нам — допоможемо зорієнтуватися.</p></div><div class="contact-grid"><article class="contact-card"><h3>💬 Telegram MAXIMUM+</h3><p>Підписуйтеся на канал, щоб стежити за новинами та пропозиціями.</p><a class="btn btn-glass" href="https://t.me/maximum_plus_ua" target="_blank" rel="noopener">Відкрити канал ↗</a></article><article class="contact-card"><h3>✦ Заявка та консультація</h3><p>Надішліть запит через Telegram-бот. Менеджер уточнить деталі вашого замовлення.</p><a class="btn btn-primary" href="https://t.me/MaximumPlus_UA_Bot" target="_blank" rel="noopener">Відкрити бота ↗</a></article></div></div></section>
@@ -135,6 +157,67 @@ const recoveryForm=document.getElementById('recoveryForm');
 const accountView=document.getElementById('customerAccount');
 const tabs=[...document.querySelectorAll('[data-auth-tab]')];
 const CUSTOMER_ACCOUNT_API='https://maximum-plus-crm.onrender.com/api/customer-account';
+const PUBLIC_CATALOG_API='https://maximum-plus-crm.onrender.com/api/public/products';
+const liveCatalog=document.getElementById('liveCatalog');
+const cartItems=document.getElementById('cartItems');
+const checkoutMessage=document.getElementById('checkoutMessage');
+const cart=new Map();
+let catalogProducts=[];
+const money=value=>Number(value||0).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
+function renderCatalog(){
+  const query=(document.getElementById('catalogSearch').value||'').trim().toLocaleLowerCase('uk-UA');
+  const rows=catalogProducts.filter(p=>[p.name,p.sku,p.category,p.description].join(' ').toLocaleLowerCase('uk-UA').includes(query));
+  liveCatalog.replaceChildren();
+  document.getElementById('catalogCount').textContent='Знайдено товарів: '+rows.length;
+  if(!rows.length){const empty=document.createElement('p');empty.className='account-muted';empty.textContent=catalogProducts.length?'За вашим запитом товарів не знайдено.':'У каталозі поки немає активних товарів. Зверніться до менеджера.';liveCatalog.append(empty);return;}
+  for(const product of rows){
+    const card=document.createElement('article');card.className='shop-product';
+    if(product.image_url){const img=document.createElement('img');img.src=product.image_url;img.alt=product.name||'Товар MAXIMUM+';img.loading='lazy';card.append(img);}
+    const body=document.createElement('div');body.className='shop-product-body';
+    const title=document.createElement('h3');title.textContent=product.name||'Товар MAXIMUM+';
+    const description=document.createElement('p');description.textContent=product.description||'Уточніть характеристики у менеджера.';
+    const meta=document.createElement('div');meta.className='shop-meta';meta.textContent=[product.category,product.sku?'Артикул: '+product.sku:null,Number(product.stock_quantity)>0?'Є обліковий залишок':'Наявність уточнюється'].filter(Boolean).join(' · ');
+    const price=document.createElement('div');price.className='shop-price';price.textContent=Number(product.price)>0?money(product.price):'Ціну уточнюйте';
+    const add=document.createElement('button');add.type='button';add.className='btn btn-primary';add.textContent='Додати до кошика';add.addEventListener('click',()=>{const old=cart.get(product.id);cart.set(product.id,{product,quantity:(old?.quantity||0)+1});renderCart();});
+    body.append(title,description,meta,price,add);card.append(body);liveCatalog.append(card);
+  }
+}
+function renderCart(){
+  cartItems.replaceChildren();let count=0;let total=0;
+  for(const [id,line] of cart){count+=line.quantity;total+=Number(line.product.price||0)*line.quantity;
+    const row=document.createElement('div');row.className='cart-line';
+    const info=document.createElement('div');const name=document.createElement('strong');name.textContent=line.product.name;const sub=document.createElement('small');sub.textContent=money(line.product.price)+' × '+line.quantity;info.append(name,sub);
+    const controls=document.createElement('div');controls.className='cart-controls';
+    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Зменшити кількість');minus.addEventListener('click',()=>{if(line.quantity<=1)cart.delete(id);else line.quantity--;renderCart();});
+    const qty=document.createElement('strong');qty.textContent=String(line.quantity);
+    const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Збільшити кількість');plus.addEventListener('click',()=>{if(line.quantity<100)line.quantity++;renderCart();});
+    controls.append(minus,qty,plus);row.append(info,controls);cartItems.append(row);
+  }
+  if(!count){const empty=document.createElement('p');empty.className='account-muted';empty.textContent='Кошик поки порожній.';cartItems.append(empty);}
+  document.getElementById('cartCount').textContent=count+' товар(ів) · '+money(total);
+  document.getElementById('placeOrder').disabled=count===0;
+}
+async function loadCatalog(){
+  liveCatalog.textContent='Завантажуємо товари MAXIMUM+…';
+  try{const response=await fetch(PUBLIC_CATALOG_API);const data=await response.json().catch(()=>[]);if(!response.ok)throw new Error(data.detail||'Не вдалося завантажити каталог.');catalogProducts=Array.isArray(data)?data:[];renderCatalog();}
+  catch(err){liveCatalog.textContent=err.message||'Каталог тимчасово недоступний.';document.getElementById('catalogCount').textContent='Помилка завантаження';}
+}
+document.getElementById('catalogSearch').addEventListener('input',renderCatalog);
+document.getElementById('reloadCatalog').addEventListener('click',loadCatalog);
+loadCatalog();
+document.getElementById('placeOrder').addEventListener('click',async()=>{
+  const button=document.getElementById('placeOrder');button.disabled=true;button.textContent='Оформлюємо…';
+  try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(!session?.access_token){checkoutMessage.textContent='Спочатку увійдіть до особистого кабінету, потім поверніться до кошика.';checkoutMessage.classList.add('error');dialog.showModal();setTab('login');return;}
+    const payload={items:[...cart.values()].map(x=>({product_id:x.product.id,quantity:x.quantity})),city:document.getElementById('checkoutCity').value.trim()||'Миколаїв',address:document.getElementById('checkoutAddress').value.trim()||null,notes:document.getElementById('checkoutNotes').value.trim()||null};
+    const response=await fetch(CUSTOMER_ACCOUNT_API+'/orders',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify(payload)});
+    const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.detail||'Не вдалося оформити замовлення.');
+    cart.clear();renderCart();checkoutMessage.classList.remove('error');checkoutMessage.textContent='Замовлення №'+(result.order_number||'—')+' передано менеджеру MAXIMUM+. Ми підтвердимо ціну, наявність і доставку.';
+    if(!accountView.hidden)await renderCustomerOrders(session.access_token);
+  }catch(err){checkoutMessage.classList.add('error');checkoutMessage.textContent=err.message||'Не вдалося оформити замовлення.';}
+  finally{button.disabled=cart.size===0;button.textContent='Оформити замовлення';}
+});
 const showMessage=(text,isError=false)=>{message.textContent=text;message.classList.toggle('error',isError);message.setAttribute('role',isError?'alert':'status');};
 const normalizePhone=(value)=>{let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('0'))digits='38'+digits;if(!digits.startsWith('380')||digits.length!==12)throw new Error('Введіть український номер у форматі +380XXXXXXXXX.');return '+'+digits;};
 const signupErrorText=(err)=>{const raw=String(err?.message||'');if(/already registered|user already exists|phone.*already/i.test(raw))return 'Цей номер телефону вже зареєстрований. Перейдіть на вкладку «Вхід».';if(/password.*(least|short)|weak password/i.test(raw))return 'Пароль має містити щонайменше 8 символів.';if(/phone.*disabled|phone provider.*disabled/i.test(raw))return 'Вхід за номером ще не увімкнено в Supabase Auth. Увімкніть Phone provider.';return raw||'Не вдалося зареєструватися. Перевірте дані та спробуйте ще раз.';};
