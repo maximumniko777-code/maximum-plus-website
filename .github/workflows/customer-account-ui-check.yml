@@ -2,15 +2,9 @@ name: Customer account UI checks
 
 on:
   pull_request:
-    paths:
-      - "index.html"
-      - ".github/workflows/customer-account-ui-check.yml"
+    branches: [main]
   push:
-    branches:
-      - "feature/customer-account-orders"
-    paths:
-      - "index.html"
-      - ".github/workflows/customer-account-ui-check.yml"
+    branches: [main]
 
 permissions:
   contents: read
