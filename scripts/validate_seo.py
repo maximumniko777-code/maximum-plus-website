@@ -89,8 +89,6 @@ for page in PAGES:
     if parser.canonical != expected:
         fail(f"Unexpected canonical in {page}: {parser.canonical!r}")
     for field in ("og:title", "og:description", "og:url"):
-        if not parser.og.get(f"property"):
-            pass
         if not parser.og.get(field):
             fail(f"Missing {field} metadata: {page}")
     if parser.og["og:url"] != expected:
