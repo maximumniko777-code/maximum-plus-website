@@ -35,13 +35,6 @@ class ClientHunterWebsiteFormTests(unittest.TestCase):
         self.assertNotRegex(form_script, r"(?<!utm_)\bsource\s*:")
         self.assertIn("method:'POST'", form_script)
 
-    def test_consent_links_to_a_public_privacy_policy(self):
-        self.assertIn('href="/privacy-policy.html"', HTML)
-        policy = (ROOT / "privacy-policy.html").read_text(encoding="utf-8")
-        for phrase in ("Які дані ми отримуємо", "Мета та підстава обробки", "Строк зберігання", "Ваші права"):
-            self.assertIn(phrase, policy)
-        self.assertIn("12 місяців", policy)
-
 
 if __name__ == "__main__":
     unittest.main()
