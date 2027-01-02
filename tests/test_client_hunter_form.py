@@ -8,7 +8,7 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 
 class ClientHunterWebsiteFormTests(unittest.TestCase):
     def test_public_lead_form_has_required_consent_and_contact_fields(self):
-        match = re.search(r'<form id="publicLeadForm"[\\s\\S]*?</form>', HTML)
+        match = re.search(r'<form id="publicLeadForm"[^>]*>(.*?)</form>', HTML, re.S)
         self.assertIsNotNone(match, "public Client Hunter form is missing")
         form = match.group(0)
         for field in ('name="full_name"', 'name="phone"', 'name="city"', 'name="request_details"'):
