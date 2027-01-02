@@ -1,0 +1,63 @@
+name: Validate MAXIMUM+ website
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  website-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test Client Hunter form contract
+        run: python -m unittest discover -s tests -p 'test_client_hunter_form.py' -v
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.kind = None
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      attrs = dict(attrs)
+                      self.kind = attrs.get("type", "text/javascript")
+                      self.current = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.kind is not None:
+                      if self.kind in ("text/javascript", "application/javascript", "module"):
+                          self.parts.append((self.kind, "".join(self.current)))
+                      self.kind = None
+              def handle_data(self, data):
+                  if self.kind is not None:
+                      self.current.append(data)
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.parts:
+              raise SystemExit("No inline JavaScript found")
+          for index, (kind, source) in enumerate(parser.parts):
+              result = subprocess.run(
+                  ["node", "--check", "--input-type=module"],
+                  input=source, text=True, capture_output=True,
+              )
+              if result.returncode:
+                  print(result.stderr)
+                  raise SystemExit(f"Inline JavaScript syntax failed in script {index} ({kind})")
+          print(f"Checked {len(parser.parts)} inline JavaScript blocks.")
+          PY
