@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Validate MAXIMUM+ organic-search landing pages using only the Python stdlib."""
+"""Validate MAXIMUM+ organic-search pages using only the Python standard library."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import sys
 import xml.etree.ElementTree as ET
 
@@ -14,6 +15,7 @@ PAGES = [
     "opalennia-mykolaiv.html",
     "dostavka-montazh-mykolaiv.html",
 ]
+SERVICE_PAGES = PAGES[1:]
 
 class SEOParser(HTMLParser):
     def __init__(self):
@@ -21,9 +23,13 @@ class SEOParser(HTMLParser):
         self.title = ""
         self.description = ""
         self.canonical = ""
+        self.og = {}
+        self.jsonld = []
         self.h1_count = 0
         self.links = []
         self.in_title = False
+        self.in_jsonld = False
+        self.jsonld_parts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -33,18 +39,34 @@ class SEOParser(HTMLParser):
             self.h1_count += 1
         elif tag == "meta" and attrs.get("name", "").lower() == "description":
             self.description = attrs.get("content", "")
+        elif tag == "meta" and attrs.get("property", "").lower().startswith("og:"):
+            self.og[attrs["property"].lower()] = attrs.get("content", "")
         elif tag == "link" and attrs.get("rel", "").lower() == "canonical":
             self.canonical = attrs.get("href", "")
         elif tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+        elif tag == "script" and attrs.get("type", "").lower() == "application/ld+json":
+            self.in_jsonld = True
+            self.jsonld_parts = []
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "script" and self.in_jsonld:
+            raw = "".join(self.jsonld_parts).strip()
+            if raw:
+                try:
+                    self.jsonld.append(json.loads(raw))
+                except json.JSONDecodeError as exc:
+                    self.jsonld.append({"__invalid_json__": str(exc)})
+            self.in_jsonld = False
+            self.jsonld_parts = []
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data.strip()
+        if self.in_jsonld:
+            self.jsonld_parts.append(data)
 
 def fail(message):
     print(f"ERROR: {message}")
@@ -66,6 +88,30 @@ for page in PAGES:
     expected = f"{DOMAIN}/" if page == "index.html" else f"{DOMAIN}/{page}"
     if parser.canonical != expected:
         fail(f"Unexpected canonical in {page}: {parser.canonical!r}")
+    for field in ("og:title", "og:description", "og:url"):
+        if not parser.og.get(f"property"):
+            pass
+        if not parser.og.get(field):
+            fail(f"Missing {field} metadata: {page}")
+    if parser.og["og:url"] != expected:
+        fail(f"Open Graph URL must match canonical in {page}")
+    if not parser.jsonld:
+        fail(f"Missing JSON-LD structured data: {page}")
+    if any("__invalid_json__" in item for item in parser.jsonld):
+        fail(f"Invalid JSON-LD syntax: {page}")
+    if page in SERVICE_PAGES:
+        services = [item for item in parser.jsonld if item.get("@type") == "Service"]
+        if not services:
+            fail(f"Missing Service structured data: {page}")
+        service = services[0]
+        if not service.get("name") or not service.get("description"):
+            fail(f"Service name/description missing: {page}")
+        area = service.get("areaServed", {})
+        if area.get("@type") != "City" or area.get("name") != "Миколаїв":
+            fail(f"Service area must identify Mykolaiv: {page}")
+        provider = service.get("provider", {})
+        if provider.get("@type") != "Organization" or provider.get("name") != "MAXIMUM+":
+            fail(f"Service provider must identify MAXIMUM+: {page}")
     parsed[page] = parser
 
 titles = [p.title for p in parsed.values()]
@@ -87,8 +133,8 @@ for page in PAGES:
         fail(f"Missing sitemap URL: {url}")
 
 home_links = parsed["index.html"].links
-for page in PAGES[1:]:
+for page in SERVICE_PAGES:
     if f"/{page}" not in home_links:
         fail(f"Homepage must link to /{page}")
 
-print(f"SEO validation passed: {len(PAGES)} pages, unique metadata, canonical URLs, sitemap, and internal links.")
+print(f"SEO validation passed: {len(PAGES)} pages, Open Graph, JSON-LD, canonical URLs, sitemap, and internal links.")
