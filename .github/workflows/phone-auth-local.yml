@@ -1,0 +1,40 @@
+name: Isolated phone auth test
+
+on:
+  push:
+    branches:
+      - test/phone-auth-server
+    paths:
+      - "supabase/**"
+      - "scripts/test-phone-auth.mjs"
+      - ".github/workflows/phone-auth-local.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  phone-auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v7
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.4.0
+
+      - name: Start disposable local Supabase
+        run: supabase start
+
+      - name: Test phone/password auth
+        shell: bash
+        run: |
+          eval "$(supabase status -o env)"
+          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" node scripts/test-phone-auth.mjs
+
+      - name: Stop disposable local Supabase
+        if: always()
+        run: supabase stop
