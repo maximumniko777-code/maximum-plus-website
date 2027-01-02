@@ -26,7 +26,7 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text(encoding="utf-8")
-          modules = re.findall(r'<script type="module">([\\s\\S]*?)</script>', html)
+          modules = re.findall(r'<script type="module">(.*?)</script>', html, re.S)
           account_modules = [script for script in modules if "CUSTOMER_ACCOUNT_API" in script]
           if len(account_modules) != 1:
               raise SystemExit(f"Expected one customer account module, found {len(account_modules)}")
