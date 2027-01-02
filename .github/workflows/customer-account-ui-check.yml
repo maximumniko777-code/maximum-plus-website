@@ -45,7 +45,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          start = html.find("<script>\\n(() => {")
+          start = html.find("<script>\n(() => {")
           if start < 0:
               raise SystemExit("Public lead form script was not found")
           end = html.find("</script>", start)
