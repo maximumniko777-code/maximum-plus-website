@@ -32,11 +32,11 @@ jobs:
           Path("/tmp/customer-account.mjs").write_text(matches[0], encoding="utf-8")
           if "CUSTOMER_ACCOUNT_API+'/profile'" not in matches[0]:
               raise SystemExit("Customer profile endpoint call is missing")
-          if "CUSTOMER_ACCOUNT_API+'/orders'" not in matches[0]:
+          if "CUSTOMER_ACCOUNT_API+'/orders'" not in account_module:
               raise SystemExit("Customer order endpoint call is missing")
-          if "CUSTOMER_ACCOUNT_API+'/password-reset/complete'" not in matches[0]:
+          if "CUSTOMER_ACCOUNT_API+'/password-reset/complete'" not in account_module:
               raise SystemExit("Customer password recovery endpoint call is missing")
-          if "target.innerHTML" in matches[0]:
+          if "target.innerHTML" in account_module:
               raise SystemExit("Account data must be rendered with safe DOM text nodes")
           PY
           node --check /tmp/customer-account.mjs
