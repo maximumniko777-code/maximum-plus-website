@@ -26,7 +26,7 @@ class ClientHunterWebsiteFormTests(unittest.TestCase):
 
     def test_form_does_not_assign_client_controlled_source(self):
         form_script = HTML[HTML.index("const leadForm="):HTML.index("</script>", HTML.index("const leadForm="))]
-        self.assertNotRegex(form_script, r"(?<!utm_)\\bsource\\s*:")
+        self.assertNotRegex(form_script, r"(?<!utm_)\bsource\s*:")\\bsource\\s*:")
         self.assertIn("method:'POST'", form_script)
 
 
