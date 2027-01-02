@@ -34,5 +34,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate titles, descriptions, canonicals, sitemap, and internal links
+      - name: Validate metadata, Open Graph, JSON-LD, canonicals, sitemap, and internal links
         run: python scripts/validate_seo.py
