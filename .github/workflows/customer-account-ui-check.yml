@@ -40,3 +40,21 @@ jobs:
               raise SystemExit("Account data must be rendered with safe DOM text nodes")
           PY
           node --check /tmp/customer-account.mjs
+      - name: Extract and validate public lead form script
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          start = html.find("<script>\\n(() => {")
+          if start < 0:
+              raise SystemExit("Public lead form script was not found")
+          end = html.find("</script>", start)
+          if end < 0:
+              raise SystemExit("Public lead form script is not closed")
+          script = html[start + len("<script>"):end]
+          for required in ("publicLeadForm", "/api/public/leads", "utm_source", "consent:"):
+              if required not in script:
+                  raise SystemExit(f"Missing lead form contract: {required}")
+          Path("/tmp/public-lead-form.js").write_text(script, encoding="utf-8")
+          PY
+          node --check /tmp/public-lead-form.js
