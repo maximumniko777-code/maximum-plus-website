@@ -38,6 +38,12 @@ jobs:
               raise SystemExit("Customer order endpoint call is missing")
           if "CUSTOMER_ACCOUNT_API+'/password-reset/complete'" not in account_module:
               raise SystemExit("Customer password recovery endpoint call is missing")
+          if 'name="password" type="password" autocomplete="new-password" required minlength="12"' not in html:
+              raise SystemExit("Customer registration must require at least 12 password characters")
+          if "щонайменше 12 символів" not in account_module:
+              raise SystemExit("Customer registration password error message is outdated")
+          if "Після перевірки менеджером MAXIMUM+" not in account_module:
+              raise SystemExit("Registration success message must explain manager approval")
           if "target.innerHTML" in account_module:
               raise SystemExit("Account data must be rendered with safe DOM text nodes")
           PY
