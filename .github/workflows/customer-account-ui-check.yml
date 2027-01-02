@@ -26,11 +26,13 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text(encoding="utf-8")
-          matches = re.findall(r'<script type="module">([\s\S]*?)</script>', html)
-          if len(matches) != 1:
-              raise SystemExit(f"Expected one module script, found {len(matches)}")
-          Path("/tmp/customer-account.mjs").write_text(matches[0], encoding="utf-8")
-          if "CUSTOMER_ACCOUNT_API+'/profile'" not in matches[0]:
+          modules = re.findall(r'<script type="module">([\\s\\S]*?)</script>', html)
+          account_modules = [script for script in modules if "CUSTOMER_ACCOUNT_API" in script]
+          if len(account_modules) != 1:
+              raise SystemExit(f"Expected one customer account module, found {len(account_modules)}")
+          account_module = account_modules[0]
+          Path("/tmp/customer-account.mjs").write_text(account_module, encoding="utf-8")
+          if "CUSTOMER_ACCOUNT_API+'/profile'" not in account_module:
               raise SystemExit("Customer profile endpoint call is missing")
           if "CUSTOMER_ACCOUNT_API+'/orders'" not in account_module:
               raise SystemExit("Customer order endpoint call is missing")
