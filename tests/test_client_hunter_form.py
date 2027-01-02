@@ -24,6 +24,12 @@ class ClientHunterWebsiteFormTests(unittest.TestCase):
         self.assertIn("landing_path:window.location.pathname", HTML)
         self.assertIn("consent:values.get('consent')==='on'", HTML)
 
+    def test_honeypot_is_sent_to_server_and_city_is_not_prefilled(self):
+        form = re.search(r'<form id="publicLeadForm"[^>]*>(.*?)</form>', HTML, re.S).group(1)
+        self.assertIn("website_url:String(values.get('website_url')||'').trim()", HTML)
+        self.assertNotIn("if(leadForm.elements.website_url.value)return", HTML)
+        self.assertNotRegex(form, r'name="city"[^>]*value=')
+
     def test_form_does_not_assign_client_controlled_source(self):
         form_script = HTML[HTML.index("const leadForm="):HTML.index("</script>", HTML.index("const leadForm="))]
         self.assertNotRegex(form_script, r"(?<!utm_)\bsource\s*:")
